@@ -1,0 +1,1850 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grade 9 Mathematics Unit 2 Interactive Assessment — YT Tutorial Center</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Noto Sans Ethiopic for crisp Amharic rendering -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Ethiopic:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome for clean UI icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'Noto Sans Ethiopic', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#eff6ff',
+                            100: '#dbeafe',
+                            500: '#3b82f6',
+                            600: '#2563eb',
+                            700: '#1d4ed8',
+                            800: '#1e40af',
+                            900: '#1e3a8a',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom mathematical fraction, radical & repeating bar styling */
+        .frac {
+            display: inline-flex;
+            flex-direction: column;
+            vertical-align: middle;
+            text-align: center;
+            font-size: 0.88em;
+            line-height: 1.05;
+            margin: 0 3px;
+        }
+        .frac > span:first-child {
+            border-bottom: 1.5px solid currentColor;
+            padding: 0 3px;
+        }
+        .frac > span:last-child {
+            padding: 0 3px;
+        }
+        .rad {
+            text-decoration: overline;
+            padding-left: 1px;
+        }
+        .bar {
+            text-decoration: overline;
+        }
+        /* Smooth custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+        @keyframes pulseGlow {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(37, 99, 235, 0.45); }
+            50% { box-shadow: 0 0 0 8px rgba(37, 99, 235, 0); }
+        }
+        .narrator-active {
+            animation: pulseGlow 1.8s infinite;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased min-h-screen flex flex-col selection:bg-brand-100 selection:text-brand-900">
+
+    <!-- Top Navigation / Brand Header -->
+    <header class="bg-white border-b border-slate-200 sticky top-0 z-30 shadow-sm">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+                <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-brand-700 to-indigo-800 flex items-center justify-center text-white font-extrabold text-lg shadow-md shrink-0">
+                    YT
+                </div>
+                <div>
+                    <h1 class="text-base sm:text-lg font-extrabold text-brand-900 tracking-tight leading-tight">
+                        YT TUTORIAL CENTER FOR KIDS
+                    </h1>
+                    <p class="text-xs sm:text-sm text-slate-600 font-medium">
+                        Grade 9 Mathematics • Unit 2: The Number System <span class="hidden sm:inline text-rose-600 font-semibold ml-2">| Contact: 0938017837</span>
+                    </p>
+                </div>
+            </div>
+
+            <!-- Right Controls: Narrator & Teacher Dashboard -->
+            <div class="flex items-center gap-2 sm:gap-3">
+                <button id="toggleVoiceBtn" onclick="toggleVoiceAuto()" title="Toggle British Female Narrator Auto-Read" class="flex items-center gap-2 px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-indigo-50 text-indigo-700 hover:bg-indigo-100 border border-indigo-200 transition">
+                    <i id="voiceIcon" class="fa-solid fa-volume-high"></i>
+                    <span id="voiceStatusText" class="hidden md:inline">UK Narrator: ON</span>
+                </button>
+                <button onclick="openTeacherModal()" class="flex items-center gap-2 px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-800 text-white hover:bg-slate-900 shadow-sm transition">
+                    <i class="fa-solid fa-chalkboard-user"></i>
+                    <span>Teacher Dashboard</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
+
+        <!-- Custom Notification Toast / Message Box (Replaces alert()) -->
+        <div id="toastBox" class="fixed bottom-5 right-5 z-50 hidden max-w-sm bg-slate-900 text-white px-4 py-3 rounded-2xl shadow-xl border border-slate-700 flex items-start gap-3 transition-all">
+            <i id="toastIcon" class="fa-solid fa-circle-info text-brand-400 mt-0.5"></i>
+            <div class="text-sm flex-1" id="toastMessage"></div>
+            <button onclick="hideToast()" class="text-slate-400 hover:text-white"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+
+        <!-- ==================== SCREEN 1: START / IDENTIFICATION ==================== -->
+        <section id="startScreen" class="max-w-2xl mx-auto">
+            <div class="bg-white rounded-3xl shadow-lg border border-slate-200/80 overflow-hidden">
+                <div class="bg-gradient-to-r from-brand-900 via-brand-800 to-indigo-900 p-6 sm:p-8 text-white">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 text-xs font-semibold tracking-wide uppercase mb-3">
+                        <i class="fa-solid fa-graduation-cap"></i> Interactive Assessment Portal
+                    </div>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold leading-tight">
+                        Unit 2: The Number System
+                    </h2>
+                    <p class="text-brand-100 text-sm sm:text-base mt-2">
+                        Complete all <strong>40 comprehensive items</strong> (30 Multiple-Choice Questions &amp; 10 Interactive Workout Matching Items) with instant irreversible feedback, well-elaborated bilingual English &amp; Amharic explanations, and a dedicated British female voice narrator.
+                    </p>
+                </div>
+
+                <div class="p-6 sm:p-8 space-y-6">
+                    <!-- Exam Overview Badges -->
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-center">
+                        <div class="bg-slate-50 p-3 rounded-2xl border border-slate-200">
+                            <div class="text-xl font-extrabold text-brand-700">30</div>
+                            <div class="text-xs font-semibold text-slate-500">Multiple Choice</div>
+                        </div>
+                        <div class="bg-slate-50 p-3 rounded-2xl border border-slate-200">
+                            <div class="text-xl font-extrabold text-indigo-700">10</div>
+                            <div class="text-xs font-semibold text-slate-500">Workout Matching</div>
+                        </div>
+                        <div class="bg-slate-50 p-3 rounded-2xl border border-slate-200">
+                            <div class="text-xl font-extrabold text-emerald-700">EN / አማ</div>
+                            <div class="text-xs font-semibold text-slate-500">Bilingual Guide</div>
+                        </div>
+                        <div class="bg-slate-50 p-3 rounded-2xl border border-slate-200">
+                            <div class="text-xl font-extrabold text-amber-600"><i class="fa-solid fa-headset"></i> UK</div>
+                            <div class="text-xs font-semibold text-slate-500">Female Narrator</div>
+                        </div>
+                    </div>
+
+                    <!-- Student Identification Form -->
+                    <div class="space-y-4 pt-2 border-t border-slate-100">
+                        <h3 class="text-base font-bold text-slate-800 flex items-center gap-2">
+                            <i class="fa-solid fa-id-card text-brand-600"></i> Examinee Identification
+                        </h3>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label for="studentNameInput" class="block text-sm font-semibold text-slate-700 mb-1.5">
+                                    Full Name <span class="text-rose-600">*</span>
+                                </label>
+                                <input type="text" id="studentNameInput" placeholder="e.g., Selamawit Bekele Alemu" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-brand-600 focus:ring-2 focus:ring-brand-200 outline-none text-sm font-medium transition">
+                            </div>
+                            <div>
+                                <label for="studentIdInput" class="block text-sm font-semibold text-slate-700 mb-1.5">
+                                    Student ID Number <span class="text-rose-600">*</span>
+                                </label>
+                                <input type="text" id="studentIdInput" placeholder="e.g., G9-2026-0185" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-brand-600 focus:ring-2 focus:ring-brand-200 outline-none text-sm font-medium transition">
+                            </div>
+                        </div>
+                        <div>
+                            <label for="studentSectionInput" class="block text-sm font-semibold text-slate-700 mb-1.5">
+                                Grade &amp; Section (Optional)
+                            </label>
+                            <input type="text" id="studentSectionInput" placeholder="e.g., Grade 9 - Section A" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-brand-600 focus:ring-2 focus:ring-brand-200 outline-none text-sm font-medium transition">
+                        </div>
+                    </div>
+
+                    <!-- Instructions Callout -->
+                    <div class="bg-amber-50 border border-amber-200 rounded-2xl p-4 text-xs sm:text-sm text-amber-900 space-y-1.5">
+                        <p class="font-bold flex items-center gap-2"><i class="fa-solid fa-triangle-exclamation text-amber-600"></i> Important Assessment Rules:</p>
+                        <ul class="list-disc list-inside space-y-1 text-amber-800">
+                            <li><strong>Irreversible Instant Feedback:</strong> Once you click an option or matching button, your choice is permanently locked, immediately highlighting the correct answer and revealing detailed English &amp; Amharic explanations.</li>
+                            <li><strong>Navigation:</strong> Use <em>Back</em>, <em>Jump Next / Skip</em>, or the Question Grid to navigate across all 40 items before clicking <em>Submit</em>.</li>
+                            <li><strong>Contact Support:</strong> YT Tutorial Center For Kids — <strong>0938017837</strong>.</li>
+                        </ul>
+                    </div>
+
+                    <!-- Start Button -->
+                    <button onclick="startQuiz()" class="w-full py-4 px-6 rounded-2xl bg-gradient-to-r from-brand-600 to-indigo-700 hover:from-brand-700 hover:to-indigo-800 text-white font-bold text-base sm:text-lg shadow-lg hover:shadow-xl transform active:scale-[0.99] transition flex items-center justify-center gap-3">
+                        <span>Start Assessment</span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== SCREEN 2: ACTIVE QUIZ ==================== -->
+        <section id="quizScreen" class="hidden space-y-5">
+            <!-- Student & Progress Bar Card -->
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 sm:p-5">
+                <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
+                    <div class="flex flex-wrap items-center gap-2 sm:gap-4 text-xs sm:text-sm">
+                        <span class="font-bold text-slate-800 bg-slate-100 px-3 py-1.5 rounded-xl">
+                            <i class="fa-solid fa-user text-brand-600 mr-1.5"></i><span id="displayStudentName"></span>
+                        </span>
+                        <span class="font-semibold text-slate-600 bg-slate-100 px-3 py-1.5 rounded-xl">
+                            <i class="fa-solid fa-hashtag text-indigo-600 mr-1"></i>ID: <span id="displayStudentId"></span>
+                        </span>
+                    </div>
+                    <div class="flex items-center gap-3 text-xs sm:text-sm font-bold">
+                        <span class="px-3 py-1.5 rounded-xl bg-emerald-50 text-emerald-700 border border-emerald-200">
+                            Score: <span id="liveScoreDisplay">0</span> / 40
+                        </span>
+                        <span class="px-3 py-1.5 rounded-xl bg-brand-50 text-brand-700 border border-brand-200">
+                            Answered: <span id="answeredCountDisplay">0</span> / 40
+                        </span>
+                    </div>
+                </div>
+                <!-- Progress bar -->
+                <div class="w-full bg-slate-100 rounded-full h-2.5 overflow-hidden">
+                    <div id="progressBarFill" class="bg-gradient-to-r from-brand-600 to-indigo-600 h-2.5 rounded-full transition-all duration-300" style="width: 2.5%"></div>
+                </div>
+            </div>
+
+            <!-- Main Quiz Grid: Question Card (Left/Center) + Navigator Palette (Right) -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+
+                <!-- Question Card -->
+                <div class="lg:col-span-8 bg-white rounded-3xl shadow-md border border-slate-200/90 overflow-hidden">
+                    <!-- Question Top Strip -->
+                    <div class="bg-slate-50 border-b border-slate-200 px-5 sm:px-7 py-3.5 flex flex-wrap items-center justify-between gap-2">
+                        <div class="flex items-center gap-2">
+                            <span id="partBadge" class="px-3 py-1 rounded-xl text-xs font-extrabold uppercase tracking-wider bg-brand-100 text-brand-800">
+                                Part I: Multiple Choice
+                            </span>
+                            <span id="questionCounterBadge" class="text-sm font-bold text-slate-600">
+                                Item 1 of 40
+                            </span>
+                        </div>
+                        <!-- Dedicated British Female Narrator Controls -->
+                        <div class="flex items-center gap-2">
+                            <button id="narrateQuestionBtn" onclick="narrateCurrentQuestion()" class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold bg-indigo-600 text-white hover:bg-indigo-700 shadow-sm transition">
+                                <i class="fa-solid fa-ear-listen"></i>
+                                <span>Read Question (UK Voice)</span>
+                            </button>
+                            <button id="stopSpeechBtn" onclick="stopNarration()" class="p-1.5 rounded-xl text-xs font-bold bg-slate-200 text-slate-700 hover:bg-slate-300 transition" title="Stop Voice">
+                                <i class="fa-solid fa-stop"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Question Body -->
+                    <div class="p-5 sm:p-7 space-y-6">
+                        <!-- Stem -->
+                        <div>
+                            <div id="questionTypeHint" class="text-xs font-semibold text-indigo-600 uppercase tracking-wide mb-1.5"></div>
+                            <h3 id="questionStem" class="text-lg sm:text-xl font-bold text-slate-900 leading-relaxed"></h3>
+                        </div>
+
+                        <!-- Options / Clickable Matching Buttons Container -->
+                        <div id="optionsContainer" class="space-y-3"></div>
+
+                        <!-- Instant Feedback & Bilingual Explanation Box (Shown immediately upon answer) -->
+                        <div id="feedbackBox" class="hidden rounded-2xl border-2 p-5 space-y-4 transition-all">
+                            <div class="flex flex-wrap items-center justify-between gap-2">
+                                <div id="feedbackBanner" class="flex items-center gap-2.5 font-extrabold text-base sm:text-lg"></div>
+                                <button onclick="narrateCurrentExplanation()" class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold bg-white/90 hover:bg-white text-slate-800 border border-slate-300 shadow-sm transition">
+                                    <i class="fa-solid fa-volume-high text-indigo-600"></i>
+                                    <span>Listen to Explanation</span>
+                                </button>
+                            </div>
+
+                            <!-- English Explanation -->
+                            <div class="bg-white/90 rounded-xl p-4 border border-slate-200/80 space-y-1.5">
+                                <div class="text-xs font-extrabold uppercase tracking-wider text-brand-800 flex items-center gap-1.5">
+                                    <i class="fa-solid fa-language"></i> Elaborated Explanation (English)
+                                </div>
+                                <p id="explanationEn" class="text-sm sm:text-base text-slate-800 leading-relaxed"></p>
+                            </div>
+
+                            <!-- Amharic Explanation -->
+                            <div class="bg-white/90 rounded-xl p-4 border border-slate-200/80 space-y-1.5">
+                                <div class="text-xs font-extrabold uppercase tracking-wider text-emerald-800 flex items-center gap-1.5">
+                                    <i class="fa-solid fa-book-open"></i> ሰፊ እና ዝርዝር ማብራሪያ (Amharic)
+                                </div>
+                                <p id="explanationAm" class="text-sm sm:text-base text-slate-800 leading-relaxed"></p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Navigation Footer Buttons: Back, Jump Next / Skip, Submit -->
+                    <div class="bg-slate-50 border-t border-slate-200 px-5 sm:px-7 py-4 flex flex-wrap items-center justify-between gap-3">
+                        <button id="backBtn" onclick="prevQuestion()" class="px-5 py-2.5 rounded-xl font-bold text-sm bg-white text-slate-700 border border-slate-300 hover:bg-slate-100 disabled:opacity-40 disabled:cursor-not-allowed transition flex items-center gap-2">
+                            <i class="fa-solid fa-arrow-left"></i>
+                            <span>Back</span>
+                        </button>
+
+                        <div class="flex items-center gap-3">
+                            <button id="nextSkipBtn" onclick="nextQuestion()" class="px-5 py-2.5 rounded-xl font-bold text-sm bg-brand-600 text-white hover:bg-brand-700 shadow-sm transition flex items-center gap-2">
+                                <span id="nextSkipLabel">Jump Next / Skip</span>
+                                <i class="fa-solid fa-arrow-right"></i>
+                            </button>
+
+                            <button id="submitQuizBtn" onclick="confirmAndSubmitQuiz()" class="px-6 py-2.5 rounded-xl font-extrabold text-sm bg-emerald-600 text-white hover:bg-emerald-700 shadow-md transition flex items-center gap-2">
+                                <i class="fa-solid fa-paper-plane"></i>
+                                <span>Submit Assessment</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Sidebar: Question Navigator Grid -->
+                <aside class="lg:col-span-4 bg-white rounded-3xl shadow-md border border-slate-200/90 p-5 space-y-4">
+                    <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+                        <h4 class="font-extrabold text-sm text-slate-800 uppercase tracking-wide">
+                            Question Navigator
+                        </h4>
+                        <span class="text-xs font-semibold text-slate-500">40 Items</span>
+                    </div>
+
+                    <!-- Legend -->
+                    <div class="grid grid-cols-2 gap-2 text-xs font-medium text-slate-600">
+                        <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-emerald-500 inline-block"></span> Correct</div>
+                        <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-rose-500 inline-block"></span> Incorrect</div>
+                        <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-brand-600 inline-block"></span> Current</div>
+                        <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-slate-200 inline-block"></span> Unanswered</div>
+                    </div>
+
+                    <div>
+                        <p class="text-xs font-bold text-slate-500 mb-2">Part I: Multiple-Choice (1–30)</p>
+                        <div id="mcqPalette" class="grid grid-cols-6 sm:grid-cols-10 lg:grid-cols-6 gap-1.5"></div>
+                    </div>
+
+                    <div class="pt-2 border-t border-slate-100">
+                        <p class="text-xs font-bold text-indigo-600 mb-2">Part II: Workout Matching (31–40)</p>
+                        <div id="workoutPalette" class="grid grid-cols-5 gap-1.5"></div>
+                    </div>
+
+                    <div class="pt-3 border-t border-slate-100">
+                        <button onclick="confirmAndSubmitQuiz()" class="w-full py-3 px-4 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow transition flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-check-double"></i>
+                            <span>Finish &amp; Submit Quiz</span>
+                        </button>
+                    </div>
+                </aside>
+            </div>
+        </section>
+
+        <!-- ==================== SCREEN 3: FINAL RESULTS & EMAIL SUBMISSION ==================== -->
+        <section id="resultScreen" class="hidden max-w-4xl mx-auto space-y-6">
+            <div class="bg-white rounded-3xl shadow-lg border border-slate-200 overflow-hidden">
+                <div class="bg-gradient-to-r from-brand-900 via-indigo-900 to-slate-900 p-6 sm:p-8 text-white text-center space-y-2">
+                    <div class="inline-flex items-center justify-center w-16 h-16 rounded-full bg-white/15 text-3xl mb-2">
+                        <i class="fa-solid fa-award text-amber-300"></i>
+                    </div>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold">Assessment Completed!</h2>
+                    <p class="text-brand-100 text-sm sm:text-base">
+                        Official Score Report — YT Tutorial Center For Kids (Contact: 0938017837)
+                    </p>
+                </div>
+
+                <div class="p-6 sm:p-8 space-y-6">
+                    <!-- Student Summary Banner -->
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 bg-slate-50 p-4 rounded-2xl border border-slate-200 text-sm">
+                        <div>
+                            <span class="text-slate-500 block text-xs font-semibold uppercase">Student Full Name</span>
+                            <strong id="resStudentName" class="text-slate-900 text-base"></strong>
+                        </div>
+                        <div>
+                            <span class="text-slate-500 block text-xs font-semibold uppercase">Student ID Number</span>
+                            <strong id="resStudentId" class="text-slate-900 text-base"></strong>
+                        </div>
+                        <div>
+                            <span class="text-slate-500 block text-xs font-semibold uppercase">Grade &amp; Section</span>
+                            <strong id="resStudentSection" class="text-slate-900 text-base"></strong>
+                        </div>
+                    </div>
+
+                    <!-- Score Breakdown Cards -->
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 text-center">
+                        <div class="p-4 rounded-2xl bg-brand-50 border border-brand-200">
+                            <div id="resTotalScore" class="text-2xl sm:text-3xl font-extrabold text-brand-800">0 / 40</div>
+                            <div class="text-xs font-bold text-brand-600 uppercase mt-1">Total Score</div>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-indigo-50 border border-indigo-200">
+                            <div id="resPercentage" class="text-2xl sm:text-3xl font-extrabold text-indigo-800">0%</div>
+                            <div class="text-xs font-bold text-indigo-600 uppercase mt-1">Percentage</div>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-emerald-50 border border-emerald-200">
+                            <div id="resMcqScore" class="text-2xl sm:text-3xl font-extrabold text-emerald-800">0 / 30</div>
+                            <div class="text-xs font-bold text-emerald-600 uppercase mt-1">Part I (MCQ)</div>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-amber-50 border border-amber-200">
+                            <div id="resWorkoutScore" class="text-2xl sm:text-3xl font-extrabold text-amber-800">0 / 10</div>
+                            <div class="text-xs font-bold text-amber-600 uppercase mt-1">Part II (Workout)</div>
+                        </div>
+                    </div>
+
+                    <!-- Performance Remark & Narrator Button -->
+                    <div class="bg-indigo-50/70 border border-indigo-200 rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3">
+                        <div>
+                            <span class="text-xs font-extrabold uppercase text-indigo-700">Instructor Evaluation</span>
+                            <p id="resGradeRemark" class="text-sm sm:text-base font-bold text-slate-900 mt-0.5"></p>
+                        </div>
+                        <button onclick="narrateFinalResult()" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-bold flex items-center gap-2 shadow-sm transition">
+                            <i class="fa-solid fa-volume-high"></i>
+                            <span>Read Result Aloud</span>
+                        </button>
+                    </div>
+
+                    <!-- Email Score to Teacher Section -->
+                    <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-5 space-y-3">
+                        <h3 class="font-extrabold text-emerald-900 text-base flex items-center gap-2">
+                            <i class="fa-solid fa-envelope-circle-check text-emerald-600"></i>
+                            Send Score Report to Teacher
+                        </h3>
+                        <p class="text-xs sm:text-sm text-emerald-800">
+                            Click the button below to email your official Unit 2 assessment report directly to <strong>mesayferedegn2@gmail.com</strong>, or copy the formatted report to paste into any mail client.
+                        </p>
+                        <div class="flex flex-wrap items-center gap-3 pt-1">
+                            <a id="mailtoTeacherBtn" href="#" class="px-5 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow transition inline-flex items-center gap-2">
+                                <i class="fa-solid fa-paper-plane"></i>
+                                <span>Send Score via Email (mesayferedegn2@gmail.com)</span>
+                            </a>
+                            <button onclick="copyScoreReport()" class="px-4 py-3 rounded-xl bg-white hover:bg-slate-100 text-slate-800 border border-slate-300 font-bold text-sm transition inline-flex items-center gap-2">
+                                <i class="fa-solid fa-copy"></i>
+                                <span>Copy Report Text</span>
+                            </button>
+                            <button onclick="openTeacherModal()" class="px-4 py-3 rounded-xl bg-slate-800 hover:bg-slate-900 text-white font-bold text-sm transition inline-flex items-center gap-2">
+                                <i class="fa-solid fa-table-list"></i>
+                                <span>View Teacher Dashboard</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Detailed Item-by-Item Review Accordion -->
+                    <div class="space-y-3 pt-2">
+                        <h3 class="font-extrabold text-slate-900 text-lg border-b border-slate-200 pb-2">
+                            Complete Item-by-Item Bilingual Review (All 40 Questions)
+                        </h3>
+                        <div id="fullReviewList" class="space-y-3 max-h-[520px] overflow-y-auto pr-1"></div>
+                    </div>
+
+                    <div class="pt-4 border-t border-slate-200 flex justify-between items-center">
+                        <button onclick="resetForNewStudent()" class="px-5 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-bold text-sm shadow transition flex items-center gap-2">
+                            <i class="fa-solid fa-rotate-right"></i>
+                            <span>Start New Student Session</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ==================== TEACHER SUMMARY DASHBOARD MODAL ==================== -->
+    <div id="teacherModal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl shadow-2xl max-w-4xl w-full max-h-[90vh] flex flex-col overflow-hidden border border-slate-200">
+            <div class="bg-slate-900 text-white px-6 py-4 flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                    <i class="fa-solid fa-chalkboard-user text-amber-400 text-xl"></i>
+                    <div>
+                        <h3 class="font-extrabold text-base sm:text-lg">Teacher Results &amp; Summary Dashboard</h3>
+                        <p class="text-xs text-slate-300">YT Tutorial Center For Kids • Recipient: mesayferedegn2@gmail.com</p>
+                    </div>
+                </div>
+                <button onclick="closeTeacherModal()" class="w-9 h-9 rounded-xl bg-white/10 hover:bg-white/20 flex items-center justify-center text-white transition">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <div class="p-6 overflow-y-auto space-y-5 flex-1">
+                <!-- Aggregate Stats -->
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                    <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4">
+                        <span class="text-xs font-bold text-slate-500 uppercase">Total Submissions</span>
+                        <div id="dashTotalStudents" class="text-2xl font-extrabold text-slate-900 mt-1">0</div>
+                    </div>
+                    <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4">
+                        <span class="text-xs font-bold text-slate-500 uppercase">Class Average Score</span>
+                        <div id="dashAvgScore" class="text-2xl font-extrabold text-brand-700 mt-1">0%</div>
+                    </div>
+                    <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4">
+                        <span class="text-xs font-bold text-slate-500 uppercase">Highest Score</span>
+                        <div id="dashHighScore" class="text-2xl font-extrabold text-emerald-700 mt-1">0 / 40</div>
+                    </div>
+                </div>
+
+                <!-- Results Table -->
+                <div class="border border-slate-200 rounded-2xl overflow-x-auto">
+                    <table class="w-full text-left border-collapse text-sm">
+                        <thead>
+                            <tr class="bg-slate-100 text-slate-700 border-b border-slate-200 text-xs uppercase">
+                                <th class="py-3 px-4 font-bold">Student Name</th>
+                                <th class="py-3 px-4 font-bold">ID Number</th>
+                                <th class="py-3 px-4 font-bold">Section</th>
+                                <th class="py-3 px-4 font-bold">Part I (30)</th>
+                                <th class="py-3 px-4 font-bold">Part II (10)</th>
+                                <th class="py-3 px-4 font-bold">Total (40)</th>
+                                <th class="py-3 px-4 font-bold">%</th>
+                                <th class="py-3 px-4 font-bold">Date/Time</th>
+                            </tr>
+                        </thead>
+                        <tbody id="teacherTableBody" class="divide-y divide-slate-200"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="bg-slate-50 border-t border-slate-200 px-6 py-3.5 flex flex-wrap items-center justify-between gap-3">
+                <button onclick="exportAllResultsCSV()" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-bold flex items-center gap-2 transition">
+                    <i class="fa-solid fa-file-csv"></i>
+                    <span>Download CSV Report</span>
+                </button>
+                <button onclick="closeTeacherModal()" class="px-4 py-2 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-800 text-xs sm:text-sm font-bold transition">
+                    Close Dashboard
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-slate-200 py-4 text-center text-xs text-slate-500 mt-auto">
+        <div class="max-w-6xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-2">
+            <span>&copy; 2026 YT Tutorial Center For Kids • Grade 9 Mathematics (Unit 2: The Number System)</span>
+            <span class="font-semibold text-slate-700">Contact: 0938017837 | Teacher Email: mesayferedegn2@gmail.com</span>
+        </div>
+    </footer>
+
+    <!-- Hidden textarea for reliable iFrame clipboard copying -->
+    <textarea id="clipboardHelper" class="sr-only" aria-hidden="true"></textarea>
+
+    <script>
+        // =========================================================================
+        // COMPLETE QUESTION BANK: 30 MCQs + 10 WORKOUT MATCHING ITEMS (ALL 40 ITEMS)
+        // =========================================================================
+        // Proportional & Non-Patterned Answer Distribution:
+        // Part I (30 items): A = 7, B = 8, C = 7, D = 8
+        // Part II (10 items): A = 3, B = 2, C = 3, D = 2
+        // Total (40 items): A = 10, B = 10, C = 10, D = 10 (Exact 25% each!)
+        const quizData = [
+            // ---------------- PART I: 30 MULTIPLE-CHOICE ITEMS ----------------
+            {
+                id: 1,
+                part: 1,
+                type: "Multiple-Choice",
+                stem: "According to Euclid's Division Lemma, what are the unique quotient q and remainder r respectively when 736 is divided by 12?",
+                speechStem: "Question 1. According to Euclid's Division Lemma, what are the unique quotient q and remainder r respectively when 736 is divided by 12?",
+                options: {
+                    A: "q = 60 and r = −4",
+                    B: "q = 54 and r = 8",
+                    C: "q = 60 and r = 4",
+                    D: "q = 61 and r = 4"
+                },
+                correct: "D",
+                explanationEn: "By Euclid's Division Lemma, for dividend a = 736 and divisor b = 12, we find unique non-negative integers q and r such that 736 = 12q + r with 0 ≤ r < 12. Dividing 736 by 12 gives 12 × 61 = 732, leaving a remainder of 736 − 732 = 4. Thus, q = 61 and r = 4.",
+                explanationAm: "በዩክሊድ የማካፈል ሕግ (Euclid's Division Lemma) መሠረት a = b × q + r ሲሆን ቀሪው 0 ≤ r < b መሆን አለበት። 736 ለ 12 ሲካፈል 12 × 61 = 732 ስለሚሆን ድርሻው q = 61 እና ቀሪው r = 736 − 732 = 4 ይሆናል።"
+            },
+            {
+                id: 2,
+                part: 1,
+                type: "Multiple-Choice",
+                stem: "Which one of the following statements is true about composite numbers?",
+                speechStem: "Question 2. Which one of the following statements is true about composite numbers?",
+                options: {
+                    A: "They have more than two distinct factors.",
+                    B: "The smallest composite number is 2.",
+                    C: "Every odd natural number is composite.",
+                    D: "They have exactly two distinct factors."
+                },
+                correct: "A",
+                explanationEn: "By definition, a natural number greater than 1 is composite if and only if it has more than two distinct positive factors (for example, 4 has factors 1, 2, and 4). Note that 2 is the smallest prime number (not composite), and odd numbers like 3, 5, and 7 are prime.",
+                explanationAm: "በትርጉም መሠረት ድብልቅ ቁጥር (composite number) ከሁለት በላይ የተለያዩ አካፋዮች ያሉት የተፈጥሮ ቁጥር ነው። 2 ትንሹ ብቸኛ ቁጥር (prime) እንጂ ድብልቅ አይደለም፤ እንዲሁም እንደ 3፣ 5 እና 7 ያሉ ጎዶሎ ቁጥሮች ብቸኛ ቁጥሮች ናቸው።"
+            },
+            {
+                id: 3,
+                part: 1,
+                type: "Multiple-Choice",
+                stem: "Given that the 5-digit number 74,3x2 is divisible by 8, where x is its tens digit, what are the possible values of x?",
+                speechStem: "Question 3. Given that the 5-digit number 74,3x2 is divisible by 8, where x is its tens digit, what are the possible values of x?",
+                options: {
+                    A: "0, 4, or 8",
+                    B: "1, 5, or 9",
+                    C: "2 or 6",
+                    D: "3 or 7"
+                },
+                correct: "B",
+                explanationEn: "A number is divisible by 8 if the number formed by its last three digits (3x2) is divisible by 8. Testing digits x ∈ {0, 1, ..., 9}: 312 ÷ 8 = 39, 352 ÷ 8 = 44, and 392 ÷ 8 = 49. Thus, the possible values of x are 1, 5, or 9.",
+                explanationAm: "አንድ ቁጥር ለ 8 የሚካፈለው በመጨረሻዎቹ ሦስት አሃዞች (3x2) የተሠራው ቁጥር ለ 8 ሲካፈል ነው። ከ 0 እስከ 9 ያሉ አሃዞችን ስንፈትሽ 312 ÷ 8 = 39፣ 352 ÷ 8 = 44 እና 392 ÷ 8 = 49 ያለ ቀሪ ይካፈላሉ። ስለዚህ x ሊሆን የሚችለው 1፣ 5 ወይም 9 ነው።"
+            },
+            {
+                id: 4,
+                part: 1,
+                type: "Multiple-Choice",
+                stem: "What is the prime factorization of 456?",
+                speechStem: "Question 4. What is the prime factorization of 456?",
+                options: {
+                    A: "2<sup>2</sup> × 3<sup>2</sup> × 19",
+                    B: "2<sup>3</sup> × 3 × 19",
+                    C: "2<sup>4</sup> × 3 × 19",
+                    D: "2<sup>3</sup> × 3<sup>2</sup> × 7"
+                },
+                correct: "B",
+                explanationEn: "Divide 456 successively by its smallest prime factors: 456 ÷ 2 = 228; 228 ÷ 2 = 114; 114 ÷ 2 = 57; 57 ÷ 3 = 19 (which is prime). Multiplying these prime factors gives 456 = 2 × 2 × 2 × 3 × 19 = 2³ × 3 × 19.",
+                explanationAm: "456 ን በብቸኛ ቁጥሮች በተከታታይ ስናካፍል፦ 456 ÷ 2 = 228፤ 228 ÷ 2 = 114፤ 114 ÷ 2 = 57፤ 57 ÷ 3 = 19 (ብቸኛ ቁጥር)። ስለዚህ የ 456 ብቸኛ ትንተና 2³ × 3 × 19 ነው።"
+            },
+            {
+                id: 5,
+                part: 1,
+                type: "Multiple-Choice",
+                stem: "If 180 is expressed in prime factorized form as 2<sup>a</sup> × 3<sup>b</sup> × 5<sup>c</sup>, what is the value of a + b + c?",
+                speechStem: "Question 5. If 180 is expressed in prime factorized form as 2 to the power of a, times 3 to the power of b, times 5 to the power of c, what is the value of a plus b plus c?",
+                options: {
+                    A: "4",
+                    B: "5",
+                    C: "6",
+                    D: "7"
+                },
+                correct: "B",
+                explanationEn: "Factor 180 into primes: 180 = 18 × 10 = (2 × 3²) × (2 × 5) = 2² × 3² × 5¹. Comparing exponents gives a = 2, b = 2, and c = 1. Therefore, a + b + c = 2 + 2 + 1 = 5.",
+                explanationAm: "180 ን በብቸኛ ትንተና ስንጽፈው 180 = 2² × 3² × 5¹ ይሆናል። ስለዚህ a = 2፣ b = 2 እና c = 1 ሲሆኑ ድምራቸው a + b + c = 2 + 2 + 1 = 5 ነው።"
+            },
+            {
+                id: 6,
+                part: 1,
+                type: "Multiple-Choice",
+                stem: "The GCF of two natural numbers is 9 and their LCM is 54. If one of the numbers is 27, what is the other number?",
+                speechStem: "Question 6. The GCF of two natural numbers is 9 and their LCM is 54. If one of the numbers is 27, what is the other number?",
+                options: {
+                    A: "18",
+                    B: "36",
+                    C: "12",
+                    D: "24"
+                },
+                correct: "A",
+                explanationEn: "For any two natural numbers a and b, GCF(a, b) × LCM(a, b) = a × b. Substituting the given values: 9 × 54 = 27 × b ⇒ 486 = 27b ⇒ b = 486 ÷ 27 = 18.",
+                explanationAm: "ለማንኛውም ሁለት የተፈጥሮ ቁጥሮች a እና b፣ GCF(a, b) × LCM(a, b) = a × b ነው። ስለዚህ 9 × 54 = 27 × b ⇒ 486 = 27b ⇒ b = 486 ÷ 27 = 18 ይሆናል።"
+            },
+            {
+                id: 7,
+                part: 1,
+                type: "Multiple-Choice",
+                stem: "What are the GCF and LCM of 12, 18, and 36 respectively?",
+                speechStem: "Question 7. What are the GCF and LCM of 12, 18, and 36 respectively?",
+                options: {
+                    A: "3 and 72",
+                    B: "6 and 36",
+                    C: "12 and 36",
+                    D: "6 and 108"
+                },
+                correct: "B",
+                explanationEn: "Write each number in prime factorized form: 12 = 2² × 3¹, 18 = 2¹ × 3², and 36 = 2² × 3². For GCF, take common prime factors with the lowest powers: 2¹ × 3¹ = 6. For LCM, take all prime factors with the highest powers: 2² × 3² = 4 × 9 = 36.",
+                explanationAm: "በብቸኛ ትንተና፦ 12 = 2² × 3¹፣ 18 = 2¹ × 3² እና 36 = 2² × 3² ናቸው። ትልቁ የጋራ አካፋይ (GCF) አነስተኛ ርቢ ያላቸው የጋራ አካፋዮች ብዜት 2¹ × 3¹ = 6 ሲሆን፣ ትንሹ የጋራ ብዜት (LCM) ደግሞ ከፍተኛ ርቢ ያላቸው ብዜት 2² × 3² = 36 ነው።"
+            },
+            {
+                id: 8,
+                part: 1,
+                type: "Multiple-Choice",
+                stem: `Which of the following rational numbers is expressed as a terminating decimal?`,
+                speechStem: "Question 8. Which of the following rational numbers is expressed as a terminating decimal?",
+                options: {
+                    A: `<span class="frac"><span>17</span><span>33</span></span>`,
+                    B: `<span class="frac"><span>11</span><span>7</span></span>`,
+                    C: `−<span class="frac"><span>14</span><span>15</span></span>`,
+                    D: `−2<span class="frac"><span>1</span><span>5</span></span>`
+                },
+                correct: "D",
+                explanationEn: "A reduced fraction has a terminating decimal if and only if its denominator has no prime factors other than 2 or 5. For −2 1/5 = −11/5, the denominator is 5, so −2.2 terminates. The other denominators (33, 7, 15) have prime factors 3, 7, or 11, producing repeating decimals.",
+                explanationAm: "በዝቅተኛ ቅርጽ የተጻፈ ክፍልፋይ ተቆራጭ አስርዮሽ (terminating decimal) የሚሆነው ታህቱ (denominator) ከ 2 እና 5 ውጭ ሌላ ብቸኛ አካፋይ ከሌለው ነው። −2 1/5 = −11/5 ታህቱ 5 ብቻ ስለሆነ −2.2 ሆኖ ይቆረጣል።"
+            },
+            {
+                id: 9,
+                part: 1,
+                type: "Multiple-Choice",
+                stem: `What is the simplest fraction form of the repeating decimal 2.1<span class="bar">2</span>?`,
+                speechStem: "Question 9. What is the simplest fraction form of the repeating decimal 2 point 1, with 2 repeating?",
+                options: {
+                    A: `<span class="frac"><span>210</span><span>99</span></span>`,
+                    B: `<span class="frac"><span>191</span><span>90</span></span>`,
+                    C: `<span class="frac"><span>70</span><span>33</span></span>`,
+                    D: `<span class="frac"><span>106</span><span>45</span></span>`
+                },
+                correct: "B",
+                explanationEn: "Let d = 2.1222... Multiply by 100 to shift two decimal places: 100d = 212.222... Multiply by 10 to shift the non-repeating digit: 10d = 21.222... Subtracting eliminates the repeating tail: 90d = 212 − 21 = 191 ⇒ d = 191/90 (already in simplest form since GCF(191, 90) = 1).",
+                explanationAm: "d = 2.1222... እንበል። በ 100 ስናባዛ 100d = 212.222... እንዲሁም በ 10 ስናባዛ 10d = 21.222... ይሆናል። ሁለቱን ስንቀንስ 90d = 191 ⇒ d = 191/90 እናገኛለን።"
+            },
+            {
+                id: 10,
+                part: 1,
+                type: "Multiple-Choice",
+                stem: `What is the simplest fraction form of the repeating decimal 1.2<span class="bar">16</span>?`,
+                speechStem: "Question 10. What is the simplest fraction form of the repeating decimal 1 point 2, with 1 6 repeating?",
+                options: {
+                    A: `<span class="frac"><span>602</span><span>495</span></span>`,
+                    B: `<span class="frac"><span>1204</span><span>999</span></span>`,
+                    C: `<span class="frac"><span>608</span><span>495</span></span>`,
+                    D: `<span class="frac"><span>1216</span><span>990</span></span>`
+                },
+                correct: "A",
+                explanationEn: "Let d = 1.2161616... Multiply by 1000: 1000d = 1216.1616... Multiply by 10: 10d = 12.1616... Subtracting gives 990d = 1216 − 12 = 1204 ⇒ d = 1204/990. Dividing numerator and denominator by 2 gives the simplest form 602/495.",
+                explanationAm: "d = 1.21616... እንበል። 1000d = 1216.1616... እና 10d = 12.1616... ስንቀንስ 990d = 1204 ⇒ d = 1204/990 ይሆናል። ላይ እና ታች በ 2 ስናቃልለው 602/495 እናገኛለን።"
+            },
+            {
+                id: 11,
+                part: 1,
+                type: "Multiple-Choice",
+                stem: `Which of the following real numbers is an irrational number?`,
+                speechStem: "Question 11. Which of the following real numbers is an irrational number?",
+                options: {
+                    A: `√<span class="rad">0.09</span>`,
+                    B: `<span class="frac"><span>22</span><span>7</span></span>`,
+                    C: `√<span class="rad">18</span>`,
+                    D: `0.<span class="bar">142857</span>`
+                },
+                correct: "C",
+                explanationEn: "√18 = √(9 × 2) = 3√2, which is a non-terminating, non-repeating decimal and therefore irrational. By contrast, √0.09 = 0.3 (terminating), 22/7 is a ratio of two integers, and 0.142857 repeating equals 1/7 (rational).",
+                explanationAm: "√18 = 3√2 የማይቆረጥና የማይደጋገም አስርዮሽ ስለሆነ ኢራሽናል ቁጥር (irrational number) ነው። √0.09 = 0.3፣ 22/7 እና 0.142857... (= 1/7) ግን ራሽናል ቁጥሮች ናቸው።"
+            },
+            {
+                id: 12,
+                part: 1,
+                type: "Multiple-Choice",
+                stem: `On the number line, which one of the following real numbers is located farthest from the origin?`,
+                speechStem: "Question 12. On the number line, which one of the following real numbers is located farthest from the origin?",
+                options: {
+                    A: `√<span class="rad">1.44</span>`,
+                    B: `−√<span class="rad">3</span>`,
+                    C: `<span class="frac"><span>√<span class="rad">5</span></span><span>7</span></span>`,
+                    D: `−√<span class="rad">0.0001</span>`
+                },
+                correct: "B",
+                explanationEn: "The distance from the origin (0) is given by the absolute value |x|: |√1.44| = 1.2; |−√3| = √3 ≈ 1.732; |√5 / 7| ≈ 2.236 / 7 ≈ 0.319; |−√0.0001| = 0.01. The largest distance is √3 ≈ 1.732, so −√3 is farthest from the origin.",
+                explanationAm: "ከመነሻው (0) ያለው ርቀት የሚለካው በፍጹም ዋጋ (|x|) ነው፦ |√1.44| = 1.2፣ |−√3| ≈ 1.732፣ |√5 / 7| ≈ 0.319 እና |−√0.0001| = 0.01። ትልቁ ርቀት 1.732 ስለሆነ ከሁሉም በላይ የራቀው −√3 ነው።"
+            },
+            {
+                id: 13,
+                part: 1,
+                type: "Multiple-Choice",
+                stem: `Suppose x is a rational number and y is an irrational number. Which one of the following statements is necessarily true?`,
+                speechStem: "Question 13. Suppose x is a rational number and y is an irrational number. Which one of the following statements is necessarily true?",
+                options: {
+                    A: "xy is rational.",
+                    B: `<span class="frac"><span>x</span><span>y</span></span> is irrational.`,
+                    C: `<span class="frac"><span>y</span><span>x</span></span> is a real number.`,
+                    D: "x − y is irrational for any x."
+                },
+                correct: "D",
+                explanationEn: "The sum or difference of any rational number x (including x = 0) and an irrational number y is always irrational. Options A and B fail when x = 0 (since 0 · y = 0 and 0/y = 0 are rational), and Option C is undefined when x = 0.",
+                explanationAm: "የማንኛውም ራሽናል ቁጥር x (0 ን ጨምሮ) እና የኢራሽናል ቁጥር y ድምር ወይም ልዩነት (x − y) ሁልጊዜ ኢራሽናል ነው። x = 0 ሲሆን xy = 0 እና x/y = 0 ራሽናል ይሆናሉ፤ y/x ደግሞ ትርጉም የለውም።"
+            },
+            {
+                id: 14,
+                part: 1,
+                type: "Multiple-Choice",
+                stem: `Which of the following inequalities correctly compares the given pair of real numbers?`,
+                speechStem: "Question 14. Which of the following inequalities correctly compares the given pair of real numbers?",
+                options: {
+                    A: "−0.135 < −0.1351",
+                    B: `<span class="frac"><span>√<span class="rad">3</span></span><span>6</span></span> > <span class="frac"><span>2</span><span>3</span></span>`,
+                    C: `<span class="frac"><span>√<span class="rad">2</span></span><span>3</span></span> < 0.34`,
+                    D: `<span class="frac"><span>22</span><span>7</span></span> > π`
+                },
+                correct: "D",
+                explanationEn: "22/7 = 3.142857... while π ≈ 3.141592..., so 22/7 > π is true. For the others: −0.135 > −0.1351; (√3/6)² = 3/36 < (2/3)² = 16/36; and √2/3 ≈ 0.4714 > 0.34.",
+                explanationAm: "22/7 = 3.142857... ሲሆን π ≈ 3.141592... ስለሆነ 22/7 > π ትክክል ነው። ሌሎቹ ግን −0.135 > −0.1351፣ √3/6 < 2/3 እና √2/3 ≈ 0.4714 > 0.34 ስለሆኑ ስህተት ናቸው።"
+            },
+            {
+                id: 15,
+                part: 1,
+                type: "Multiple-Choice",
+                stem: `Which interval notation represents the set of all real numbers between −2 and <span class="frac"><span>3</span><span>2</span></span>, including −2 and excluding <span class="frac"><span>3</span><span>2</span></span>?`,
+                speechStem: "Question 15. Which interval notation represents the set of all real numbers between negative 2 and three-halves, including negative 2 and excluding three-halves?",
+                options: {
+                    A: `(−2, <span class="frac"><span>3</span><span>2</span></span>]`,
+                    B: `[−2, <span class="frac"><span>3</span><span>2</span></span>)`,
+                    C: `[−2, <span class="frac"><span>3</span><span>2</span></span>]`,
+                    D: `(−2, <span class="frac"><span>3</span><span>2</span></span>)`
+                },
+                correct: "B",
+                explanationEn: "A square bracket '[' or ']' indicates that the endpoint is included in the interval, whereas a parenthesis '(' or ')' indicates that the endpoint is excluded. Thus, −2 ≤ x < 3/2 is written as [−2, 3/2).",
+                explanationAm: "የተካተተ ጫፍ በካሬ ቅንፍ '[' ወይም ']' ሲጻፍ ያልተካተተ ጫፍ ደግሞ በክብ ቅንፍ '(' ወይም ')' ይጻፋል። ስለዚህ −2 ን አካትቶ 3/2 ን የማያካትተው [−2, 3/2) ነው።"
+            },
+            {
+                id: 16,
+                part: 1,
+                type: "Multiple-Choice",
+                stem: `What is the simplified value of |2 − √<span class="rad">8</span>| + |1 − √<span class="rad">2</span>|?`,
+                speechStem: "Question 16. What is the simplified value of the absolute value of 2 minus square root of 8, plus the absolute value of 1 minus square root of 2?",
+                options: {
+                    A: `3 − 3√<span class="rad">2</span>`,
+                    B: `√<span class="rad">2</span> − 1`,
+                    C: `3√<span class="rad">2</span> − 3`,
+                    D: `1 − √<span class="rad">2</span>`
+                },
+                correct: "C",
+                explanationEn: "Since √8 = 2√2 ≈ 2.828 > 2, we have 2 − √8 < 0, so |2 − √8| = √8 − 2 = 2√2 − 2. Similarly, since √2 ≈ 1.414 > 1, |1 − √2| = √2 − 1. Adding them together: (2√2 − 2) + (√2 − 1) = 3√2 − 3.",
+                explanationAm: "√8 = 2√2 > 2 ስለሆነ |2 − √8| = 2√2 − 2 ነው። እንዲሁም √2 > 1 ስለሆነ |1 − √2| = √2 − 1 ነው። ሁለቱን ስንደምር (2√2 − 2) + (√2 − 1) = 3√2 − 3 እናገኛለን።"
+            },
+            {
+                id: 17,
+                part: 1,
+                type: "Multiple-Choice",
+                stem: "What is the distance between −49 and −100 on the real number line?",
+                speechStem: "Question 17. What is the distance between negative 49 and negative 100 on the real number line?",
+                options: {
+                    A: "51",
+                    B: "−51",
+                    C: "149",
+                    D: "−149"
+                },
+                correct: "A",
+                explanationEn: "The distance between two real numbers a and b on the number line is |a − b| = |−49 − (−100)| = |−49 + 100| = |51| = 51 units.",
+                explanationAm: "በቁጥር መስመር ላይ በሁለት ቁጥሮች መካከል ያለው ርቀት |a − b| = |−49 − (−100)| = |−49 + 100| = |51| = 51 ነው።"
+            },
+            {
+                id: 18,
+                part: 1,
+                type: "Multiple-Choice",
+                stem: `Which of the following is the exponential form of <span class="frac"><span>1</span><span><sup>3</sup>√<span class="rad">3<sup>4</sup></span></span></span>?`,
+                speechStem: "Question 18. Which of the following is the exponential form of 1 over the cube root of 3 to the fourth power?",
+                options: {
+                    A: "3<sup>3/4</sup>",
+                    B: "3<sup>−3/4</sup>",
+                    C: "3<sup>4/3</sup>",
+                    D: "3<sup>−4/3</sup>"
+                },
+                correct: "D",
+                explanationEn: "Using the rational exponent rule <sup>n</sup>√(b<sup>m</sup>) = b<sup>m/n</sup>, we have <sup>3</sup>√(3⁴) = 3<sup>4/3</sup>. Applying the negative exponent law 1 / a<sup>k</sup> = a<sup>−k</sup> gives 1 / 3<sup>4/3</sup> = 3<sup>−4/3</sup>.",
+                explanationAm: "የራሽናል ርቢ ሕግን ስንጠቀም <sup>3</sup>√(3⁴) = 3<sup>4/3</sup> ይሆናል። 1 / a<sup>k</sup> = a<sup>−k</sup> ስለሆነ 1 / 3<sup>4/3</sup> = 3<sup>−4/3</sup> ይሆናል።"
+            },
+            {
+                id: 19,
+                part: 1,
+                type: "Multiple-Choice",
+                stem: `What is the simplified value of <span class="frac"><span>32<sup>1/4</sup></span><span>162<sup>1/4</sup></span></span>?`,
+                speechStem: "Question 19. What is the simplified value of 32 to the one-fourth power divided by 162 to the one-fourth power?",
+                options: {
+                    A: `<span class="frac"><span>4</span><span>9</span></span>`,
+                    B: `<span class="frac"><span>2</span><span>3</span></span>`,
+                    C: `<span class="frac"><span>16</span><span>81</span></span>`,
+                    D: `<span class="frac"><span>3</span><span>2</span></span>`
+                },
+                correct: "B",
+                explanationEn: "Using (a<sup>n</sup>)/(b<sup>n</sup>) = (a/b)<sup>n</sup>: (32 / 162)<sup>1/4</sup> = (16 / 81)<sup>1/4</sup> = (2⁴ / 3⁴)<sup>1/4</sup> = 2/3.",
+                explanationAm: "የርቢ ሕግን ስንጠቀም (32/162)<sup>1/4</sup> = (16/81)<sup>1/4</sup> = (2⁴/3⁴)<sup>1/4</sup> = 2/3 ይሆናል።"
+            },
+            {
+                id: 20,
+                part: 1,
+                type: "Multiple-Choice",
+                stem: `Simplify the radical expression: 7√<span class="rad">2</span> + √<span class="rad">8</span> − √<span class="rad">18</span>`,
+                speechStem: "Question 20. Simplify the radical expression: 7 square root of 2, plus square root of 8, minus square root of 18.",
+                options: {
+                    A: `12√<span class="rad">2</span>`,
+                    B: `4√<span class="rad">2</span>`,
+                    C: `6√<span class="rad">2</span>`,
+                    D: `8√<span class="rad">2</span>`
+                },
+                correct: "C",
+                explanationEn: "Convert each radical to like radicals with radicand 2: √8 = √(4 × 2) = 2√2 and √18 = √(9 × 2) = 3√2. Then combine coefficients: 7√2 + 2√2 − 3√2 = (7 + 2 − 3)√2 = 6√2.",
+                explanationAm: "ራዲካሎቹን ወደ ተመሳሳይ ራዲካል ስንቀይር √8 = 2√2 እና √18 = 3√2 ይሆናሉ። ከዚያም 7√2 + 2√2 − 3√2 = (7 + 2 − 3)√2 = 6√2 እናገኛለን።"
+            },
+            {
+                id: 21,
+                part: 1,
+                type: "Multiple-Choice",
+                stem: `What is the simplified value of <span class="frac"><span>1</span><span>3</span></span> × (√<span class="rad">5</span> − √<span class="rad">2</span>)(√<span class="rad">5</span> + √<span class="rad">2</span>)?`,
+                speechStem: "Question 21. What is the simplified value of one-third times, square root of 5 minus square root of 2, times square root of 5 plus square root of 2?",
+                options: {
+                    A: "1",
+                    B: "3",
+                    C: `<span class="frac"><span>7</span><span>3</span></span>`,
+                    D: `<span class="frac"><span>√<span class="rad">3</span></span><span>3</span></span>`
+                },
+                correct: "A",
+                explanationEn: "Use the difference of squares identity (√a − √b)(√a + √b) = a − b: (√5 − √2)(√5 + √2) = 5 − 2 = 3. Multiplying by 1/3 gives (1/3) × 3 = 1.",
+                explanationAm: "(√5 − √2)(√5 + √2) = (√5)² − (√2)² = 5 − 2 = 3 ነው። ይህንን በ 1/3 ስናባዛ (1/3) × 3 = 1 እናገኛለን።"
+            },
+            {
+                id: 22,
+                part: 1,
+                type: "Multiple-Choice",
+                stem: "Which one of the following statements is true about the set of real numbers ℝ?",
+                speechStem: "Question 22. Which one of the following statements is true about the set of real numbers R?",
+                options: {
+                    A: "Every real number has a multiplicative inverse.",
+                    B: "Subtraction is associative over ℝ.",
+                    C: "−a is the additive inverse of a for every a ∈ ℝ.",
+                    D: "Division is commutative over ℝ."
+                },
+                correct: "C",
+                explanationEn: "For every real number a ∈ ℝ, a + (−a) = 0, so −a is indeed the unique additive inverse of a. Option A is false because 0 has no multiplicative inverse; Options B and D are false because subtraction is not associative and division is not commutative.",
+                explanationAm: "ለማንኛውም ሪል ቁጥር a ∈ ℝ፣ a + (−a) = 0 ስለሆነ −a የ a የመደመር ተገላቢጦሽ (additive inverse) ነው። 0 የማባዛት ተገላቢጦሽ ስለሌለው A ሐሰት ነው፤ መቀነስ እና ማካፈል ደግሞ ተለዋዋጭ ወይም ተጣማጅ አይደሉም።"
+            },
+            {
+                id: 23,
+                part: 1,
+                type: "Multiple-Choice",
+                stem: "What are the additive inverse and multiplicative inverse of 0.5 respectively?",
+                speechStem: "Question 23. What are the additive inverse and multiplicative inverse of 0.5 respectively?",
+                options: {
+                    A: "−0.5 and 0.2",
+                    B: "−0.5 and 2",
+                    C: "0.5 and −2",
+                    D: "−2 and 0.5"
+                },
+                correct: "B",
+                explanationEn: "The additive inverse of 0.5 is −0.5 because 0.5 + (−0.5) = 0. Since 0.5 = 1/2, its multiplicative inverse (reciprocal) is 1 / (1/2) = 2 because 0.5 × 2 = 1.",
+                explanationAm: "የ 0.5 የመደመር ተገላቢጦሽ −0.5 ነው (0.5 + (−0.5) = 0)። 0.5 = 1/2 ስለሆነ የማባዛት ተገላቢጦሹ (reciprocal) 2 ነው (0.5 × 2 = 1)።"
+            },
+            {
+                id: 24,
+                part: 1,
+                type: "Multiple-Choice",
+                stem: "When 0.3041 is rounded to 2 significant figures (s.f.), what is the result?",
+                speechStem: "Question 24. When 0.3041 is rounded to 2 significant figures, what is the result?",
+                options: {
+                    A: "0.3",
+                    B: "0.31",
+                    C: "0.304",
+                    D: "0.30"
+                },
+                correct: "D",
+                explanationEn: "Significant figures start at the first non-zero digit (3). The first two significant digits are 3 and 0. The third significant digit is 4 (< 5), so we do not round up, keeping the trailing zero to show 2 s.f.: 0.30.",
+                explanationAm: "ጉልህ አሃዞች (significant figures) የሚቆጠሩት ከመጀመሪያው ከዜሮ ውጭ ከሆነው አሃዝ (3) ጀምሮ ነው። የመጀመሪያዎቹ ሁለት ጉልህ አሃዞች 3 እና 0 ሲሆኑ ቀጣዩ አሃዝ 4 ከ 5 ስለሚያንስ ሳይጨምር 0.30 ተብሎ ይጻፋል።"
+            },
+            {
+                id: 25,
+                part: 1,
+                type: "Multiple-Choice",
+                stem: "The weight of a tree is measured as 872 kg to the nearest kilogram. Which inequality represents the range of its true weight w?",
+                speechStem: "Question 25. The weight of a tree is measured as 872 kilograms to the nearest kilogram. Which inequality represents the range of its true weight w?",
+                options: {
+                    A: "871.5 ≤ w < 872.5",
+                    B: "871 ≤ w < 873",
+                    C: "871.5 < w ≤ 872.5",
+                    D: "871.95 ≤ w < 872.05"
+                },
+                correct: "A",
+                explanationEn: "The unit of accuracy is 1 kg. Half of 1 kg is 0.5 kg. Subtracting 0.5 gives the lower bound 872 − 0.5 = 871.5 kg (inclusive), and adding 0.5 gives the upper bound 872 + 0.5 = 872.5 kg (exclusive): 871.5 ≤ w < 872.5.",
+                explanationAm: "መለኪያው ወደ ቅርብ 1 ኪ.ግ የተጠጋጋ ስለሆነ የ 1 ግማሽ 0.5 ነው። ዝቅተኛው ወሰን 872 − 0.5 = 871.5 ሲሆን ከፍተኛው ወሰን 872 + 0.5 = 872.5 ነው፤ ስለዚህ 871.5 ≤ w < 872.5 ይሆናል።"
+            },
+            {
+                id: 26,
+                part: 1,
+                type: "Multiple-Choice",
+                stem: "A rectangular farmland has a length of 12 m and a width of 6 m, each measured to the nearest meter. What is the upper bound of its area?",
+                speechStem: "Question 26. A rectangular farmland has a length of 12 meters and a width of 6 meters, each measured to the nearest meter. What is the upper bound of its area?",
+                options: {
+                    A: "72 m<sup>2</sup>",
+                    B: "63.25 m<sup>2</sup>",
+                    C: "81.25 m<sup>2</sup>",
+                    D: "78.25 m<sup>2</sup>"
+                },
+                correct: "C",
+                explanationEn: "Since both dimensions are rounded to the nearest 1 m, the upper bound of length is 12 + 0.5 = 12.5 m, and the upper bound of width is 6 + 0.5 = 6.5 m. The upper bound of the area is 12.5 × 6.5 = 81.25 m².",
+                explanationAm: "የርዝመቱ ከፍተኛ ወሰን 12.5 ሜትር ሲሆን የወርዱ ከፍተኛ ወሰን 6.5 ሜትር ነው። ስለዚህ የስፋቱ ከፍተኛ ወሰን 12.5 × 6.5 = 81.25 ካሬ ሜትር ይሆናል።"
+            },
+            {
+                id: 27,
+                part: 1,
+                type: "Multiple-Choice",
+                stem: "How is 0.00000774 written in scientific (standard) notation?",
+                speechStem: "Question 27. How is 0.00000774 written in scientific notation?",
+                options: {
+                    A: "7.74 × 10<sup>6</sup>",
+                    B: "77.4 × 10<sup>−7</sup>",
+                    C: "0.774 × 10<sup>−5</sup>",
+                    D: "7.74 × 10<sup>−6</sup>"
+                },
+                correct: "D",
+                explanationEn: "Scientific notation has the form a × 10ⁿ where 1 ≤ a < 10. Moving the decimal point 6 places to the right gives a = 7.74 and an exponent of n = −6: 7.74 × 10⁻⁶.",
+                explanationAm: "ሳይንሳዊ አጻጻፍ a × 10ⁿ ሲሆን 1 ≤ a < 10 መሆን አለበት። ነጥቡን 6 ቦታዎች ወደ ቀኝ ስናንቀሳቅስ 7.74 × 10⁻⁶ እናገኛለን።"
+            },
+            {
+                id: 28,
+                part: 1,
+                type: "Multiple-Choice",
+                stem: `What is the simplified value of <span class="frac"><span>5.0 × 10<sup>5</sup></span><span>2 × 10<sup>−2</sup></span></span> in scientific notation?`,
+                speechStem: "Question 28. What is the simplified value of 5.0 times 10 to the fifth power divided by 2 times 10 to the negative second power, in scientific notation?",
+                options: {
+                    A: "2.5 × 10<sup>7</sup>",
+                    B: "2.5 × 10<sup>3</sup>",
+                    C: "2.5 × 10<sup>−7</sup>",
+                    D: "0.25 × 10<sup>8</sup>"
+                },
+                correct: "A",
+                explanationEn: "Divide the coefficients and subtract the exponents of 10: (5.0 ÷ 2) × 10<sup>5 − (−2)</sup> = 2.5 × 10<sup>5 + 2</sup> = 2.5 × 10⁷.",
+                explanationAm: "ቁጥሮቹን ለብቻ እና የ 10 ርቢዎችን ለብቻ ስናካፍል (5.0 ÷ 2) × 10<sup>5 − (−2)</sup> = 2.5 × 10⁷ እናገኛለን።"
+            },
+            {
+                id: 29,
+                part: 1,
+                type: "Multiple-Choice",
+                stem: `What is the rationalizing factor for the denominator of <span class="frac"><span>1</span><span><sup>3</sup>√<span class="rad">2</span></span></span> so that the new denominator becomes 2?`,
+                speechStem: "Question 29. What is the rationalizing factor for the denominator of 1 over the cube root of 2 so that the new denominator becomes 2?",
+                options: {
+                    A: `<span class="frac"><span><sup>3</sup>√<span class="rad">2</span></span><span><sup>3</sup>√<span class="rad">2</span></span></span>`,
+                    B: `<span class="frac"><span><sup>3</sup>√<span class="rad">4</span></span><span><sup>3</sup>√<span class="rad">4</span></span></span>`,
+                    C: `<span class="frac"><span>√<span class="rad">2</span></span><span>√<span class="rad">2</span></span></span>`,
+                    D: `<span class="frac"><span>2</span><span>2</span></span>`
+                },
+                correct: "B",
+                explanationEn: "To rationalize <sup>3</sup>√2 into 2 = <sup>3</sup>√(2³), we need two more factors of 2 inside the cube root, i.e., <sup>3</sup>√(2²) = <sup>3</sup>√4. Multiplying top and bottom by <sup>3</sup>√4 / <sup>3</sup>√4 yields <sup>3</sup>√4 / 2.",
+                explanationAm: "<sup>3</sup>√2 ን ወደ 2 (= <sup>3</sup>√8) ለመቀየር በ <sup>3</sup>√(2²) = <sup>3</sup>√4 ማባዛት ያስፈልጋል። ስለዚህ ራሽናላይዚንግ ፋክተሩ <sup>3</sup>√4 / <sup>3</sup>√4 ነው።"
+            },
+            {
+                id: 30,
+                part: 1,
+                type: "Multiple-Choice",
+                stem: `Rationalize the denominator and simplify: <span class="frac"><span>3</span><span>√<span class="rad">5</span> − √<span class="rad">3</span></span></span>`,
+                speechStem: "Question 30. Rationalize the denominator and simplify: 3 over square root of 5 minus square root of 3.",
+                options: {
+                    A: `<span class="frac"><span>3(√<span class="rad">5</span> − √<span class="rad">3</span>)</span><span>2</span></span>`,
+                    B: `3(√<span class="rad">5</span> + √<span class="rad">3</span>)`,
+                    C: `<span class="frac"><span>3(√<span class="rad">5</span> + √<span class="rad">3</span>)</span><span>2</span></span>`,
+                    D: `<span class="frac"><span>3(√<span class="rad">5</span> + √<span class="rad">3</span>)</span><span>8</span></span>`
+                },
+                correct: "C",
+                explanationEn: "Multiply numerator and denominator by the conjugate (√5 + √3): [3(√5 + √3)] / [(√5 − √3)(√5 + √3)] = [3(√5 + √3)] / (5 − 3) = 3(√5 + √3) / 2.",
+                explanationAm: "ላይ እና ታች በተጓዳኙ (√5 + √3) ስናባዛ፦ [3(√5 + √3)] / [(√5)² − (√3)²] = 3(√5 + √3) / (5 − 3) = 3(√5 + √3) / 2 እናገኛለን።"
+            },
+
+            // ---------------- PART II: 10 WORKOUT ITEMS (MATCHING BUTTONS) ----------------
+            {
+                id: 31,
+                part: 2,
+                workoutNum: 1,
+                type: "Workout Matching",
+                stem: "<strong>Workout 1:</strong> When positive integers a, b, and c are divided by 13, the remainders are 9, 7, and 10 respectively. Using Euclid's Division Lemma, match the simplified factored form of a + b + c that proves divisibility by 13.",
+                speechStem: "Workout Item 1. When positive integers a, b, and c are divided by 13, the remainders are 9, 7, and 10 respectively. Using Euclid's Division Lemma, select the matching factored form of a plus b plus c.",
+                options: {
+                    A: "13(q<sub>1</sub> + q<sub>2</sub> + q<sub>3</sub> + 2)",
+                    B: "13(q<sub>1</sub> + q<sub>2</sub> + q<sub>3</sub>) + 13",
+                    C: "13(q<sub>1</sub> + q<sub>2</sub> + q<sub>3</sub> + 1) + 9",
+                    D: "26(q<sub>1</sub> + q<sub>2</sub> + q<sub>3</sub> + 1)"
+                },
+                correct: "A",
+                explanationEn: "By Euclid's Division Lemma, a = 13q₁ + 9, b = 13q₂ + 7, and c = 13q₃ + 10 for non-negative integers q₁, q₂, q₃. Summing gives a + b + c = 13(q₁ + q₂ + q₃) + (9 + 7 + 10) = 13(q₁ + q₂ + q₃) + 26 = 13(q₁ + q₂ + q₃ + 2), which is a multiple of 13.",
+                explanationAm: "በዩክሊድ የማካፈል ሕግ a = 13q₁ + 9፣ b = 13q₂ + 7 እና c = 13q₃ + 10 ናቸው። ሦስቱን ስንደምር a + b + c = 13(q₁ + q₂ + q₃) + 26 = 13(q₁ + q₂ + q₃ + 2) ስለሚሆን ለ 13 ያለ ቀሪ ይካፈላል።"
+            },
+            {
+                id: 32,
+                part: 2,
+                workoutNum: 2,
+                type: "Workout Matching",
+                stem: "<strong>Workout 2:</strong> Find GCF(84, 224) and LCM(84, 224) using prime factorization, and match the exact values along with their product GCF × LCM.",
+                speechStem: "Workout Item 2. Find the GCF and LCM of 84 and 224 using prime factorization, and match the exact values along with their product.",
+                options: {
+                    A: "GCF = 14, LCM = 1,344; Product = 18,816",
+                    B: "GCF = 28, LCM = 336; Product = 9,408",
+                    C: "GCF = 28, LCM = 672; Product = 18,816",
+                    D: "GCF = 56, LCM = 336; Product = 18,816"
+                },
+                correct: "C",
+                explanationEn: "Prime factorizations: 84 = 2² × 3 × 7 and 224 = 2⁵ × 7. GCF(84, 224) = 2² × 7 = 28; LCM(84, 224) = 2⁵ × 3 × 7 = 672. Verification: 28 × 672 = 18,816, which equals 84 × 224 = 18,816.",
+                explanationAm: "በብቸኛ ትንተና 84 = 2² × 3 × 7 እና 224 = 2⁵ × 7 ናቸው። ስለዚህ GCF = 2² × 7 = 28፣ LCM = 2⁵ × 3 × 7 = 672 ሲሆኑ ብዜታቸው 28 × 672 = 18,816 (= 84 × 224) ነው።"
+            },
+            {
+                id: 33,
+                part: 2,
+                workoutNum: 3,
+                type: "Workout Matching",
+                stem: `<strong>Workout 3:</strong> Convert both repeating decimals (a) 2.1<span class="bar">2</span> and (b) −0.<span class="bar">123</span> into fractions in simplest form and match the correct pair.`,
+                speechStem: "Workout Item 3. Convert both repeating decimals 2 point 1 with 2 repeating, and negative 0 point 1 2 3 repeating, into fractions in simplest form.",
+                options: {
+                    A: `(a) <span class="frac"><span>70</span><span>33</span></span> ; (b) −<span class="frac"><span>123</span><span>990</span></span>`,
+                    B: `(a) <span class="frac"><span>191</span><span>90</span></span> ; (b) −<span class="frac"><span>41</span><span>333</span></span>`,
+                    C: `(a) <span class="frac"><span>191</span><span>99</span></span> ; (b) −<span class="frac"><span>41</span><span>330</span></span>`,
+                    D: `(a) <span class="frac"><span>212</span><span>99</span></span> ; (b) −<span class="frac"><span>123</span><span>1000</span></span>`
+                },
+                correct: "B",
+                explanationEn: "(a) 100d − 10d = 212.2... − 21.2... ⇒ 90d = 191 ⇒ d = 191/90. (b) 1000d − d = −123.123... − (−0.123...) ⇒ 999d = −123 ⇒ d = −123/999 = −41/333 (dividing top and bottom by 3).",
+                explanationAm: "(a) 90d = 212 − 21 = 191 ⇒ d = 191/90። (b) 999d = −123 ⇒ d = −123/999 ሲሆን በ 3 ሲቃለል −41/333 ይሆናል።"
+            },
+            {
+                id: 34,
+                part: 2,
+                workoutNum: 4,
+                type: "Workout Matching",
+                stem: `<strong>Workout 4:</strong> To prove that the product of two rational numbers <span class="frac"><span>a</span><span>b</span></span> and <span class="frac"><span>c</span><span>d</span></span> is also rational, which key algebraic conditions justify that <span class="frac"><span>ac</span><span>bd</span></span> ∈ ℚ?`,
+                speechStem: "Workout Item 4. To prove that the product of two rational numbers a over b and c over d is also rational, which key algebraic conditions justify that ac over bd is a rational number?",
+                options: {
+                    A: "ac ∈ ℤ, bd ∈ ℤ, and bd ≠ 0 (since b ≠ 0 and d ≠ 0)",
+                    B: "ac ∈ ℕ, bd ∈ ℕ, and b + d ≠ 0",
+                    C: "ac > 0, bd > 0, and GCF(ac, bd) = 1",
+                    D: "a + c ∈ ℤ, b + d ∈ ℤ, and ac ≠ 0"
+                },
+                correct: "A",
+                explanationEn: "By definition, a, b, c, d ∈ ℤ with b ≠ 0 and d ≠ 0. Because integers are closed under multiplication, both ac and bd are integers (ac ∈ ℤ, bd ∈ ℤ), and by the zero-product property, b ≠ 0 and d ≠ 0 ensure bd ≠ 0. Thus, ac/bd ∈ ℚ.",
+                explanationAm: "a, b, c, d ∈ ℤ ሲሆኑ b ≠ 0 እና d ≠ 0 ናቸው። ኢንቲጀሮች በማባዛት ዝግ (closed) ስለሆኑ ac ∈ ℤ እና bd ∈ ℤ ናቸው፤ እንዲሁም bd ≠ 0 ስለሆነ ac/bd ራሽናል ቁጥር ነው።"
+            },
+            {
+                id: 35,
+                part: 2,
+                workoutNum: 5,
+                type: "Workout Matching",
+                stem: `<strong>Workout 5:</strong> Simplify both expressions: (a) <span class="frac"><span>√<span class="rad">72</span> − 3√<span class="rad">24</span></span><span>√<span class="rad">2</span></span></span> and (b) (5<sup>−1</sup>)<sup>3</sup> × 5<sup>5/4</sup> × √<span class="rad">25</span> × (<sup>3</sup>√<span class="rad">125</span>)<sup>3</sup>. Match the simplified pair.`,
+                speechStem: "Workout Item 5. Simplify both expressions: part a, square root of 72 minus 3 square root of 24 all divided by square root of 2; and part b, 5 to the negative 1 cubed, times 5 to the 5 fourths, times square root of 25, times cube root of 125 cubed.",
+                options: {
+                    A: `(a) 6 − 3√<span class="rad">3</span> ; (b) 5<sup>5/4</sup>`,
+                    B: `(a) 6√<span class="rad">2</span> − 6√<span class="rad">3</span> ; (b) 5<sup>13/4</sup>`,
+                    C: `(a) 6 − 6√<span class="rad">3</span> ; (b) 5<sup>9/4</sup>`,
+                    D: `(a) 36 − 36√<span class="rad">3</span> ; (b) 5<sup>−9/4</sup>`
+                },
+                correct: "C",
+                explanationEn: "(a) (√72 − 3√24) / √2 = √(72/2) − 3√(24/2) = √36 − 3√12 = 6 − 3(2√3) = 6 − 6√3. (b) 5⁻³ × 5<sup>5/4</sup> × 5¹ × 5³ = 5<sup>−3 + 5/4 + 1 + 3</sup> = 5<sup>1 + 5/4</sup> = 5<sup>9/4</sup>.",
+                explanationAm: "(a) √(72/2) − 3√(24/2) = √36 − 3√12 = 6 − 6√3። (b) 5⁻³ × 5<sup>5/4</sup> × 5¹ × 5³ = 5<sup>−3 + 5/4 + 1 + 3</sup> = 5<sup>9/4</sup> ይሆናል።"
+            },
+            {
+                id: 36,
+                part: 2,
+                workoutNum: 6,
+                type: "Workout Matching",
+                stem: `<strong>Workout 6:</strong> Rationalize the denominator of <span class="frac"><span>1</span><span>√<span class="rad">2</span> + √<span class="rad">5</span> + 1</span></span> completely and match its simplest form.`,
+                speechStem: "Workout Item 6. Rationalize the denominator of 1 over square root of 2 plus square root of 5 plus 1 completely, and select the matching simplest form.",
+                options: {
+                    A: `<span class="frac"><span>2√<span class="rad">2</span> + √<span class="rad">5</span> − √<span class="rad">10</span> − 3</span><span>2</span></span>`,
+                    B: `<span class="frac"><span>√<span class="rad">2</span> + √<span class="rad">5</span> − 1</span><span>6</span></span>`,
+                    C: `<span class="frac"><span>2√<span class="rad">2</span> − √<span class="rad">5</span> + √<span class="rad">10</span> − 3</span><span>2</span></span>`,
+                    D: `<span class="frac"><span>2√<span class="rad">2</span> − √<span class="rad">5</span> − √<span class="rad">10</span> + 3</span><span>2</span></span>`
+                },
+                correct: "D",
+                explanationEn: "First multiply top and bottom by (√2 + √5 − 1): (√2 + √5 − 1) / [(√2 + √5)² − 1] = (√2 + √5 − 1) / (6 + 2√10) = (√2 + √5 − 1) / [2(3 + √10)]. Next multiply top and bottom by (3 − √10): [(√2 + √5 − 1)(3 − √10)] / [2(9 − 10)] = (3√2 − 2√5 + 3√5 − 5√2 − 3 + √10) / (−2) = (2√2 − √5 − √10 + 3) / 2.",
+                explanationAm: "መጀመሪያ በ (√2 + √5 − 1) ስናባዛ (√2 + √5 − 1) / [2(3 + √10)] እናገኛለን። በመቀጠል በ (3 − √10) ስናባዛ (2√2 − √5 − √10 + 3) / 2 ይሆናል።"
+            },
+            {
+                id: 37,
+                part: 2,
+                workoutNum: 7,
+                type: "Workout Matching",
+                stem: `<strong>Workout 7:</strong> Given that <span class="frac"><span>√<span class="rad">2</span> + √<span class="rad">3</span></span><span>4 + √<span class="rad">3</span></span></span> = a√<span class="rad">2</span> + b√<span class="rad">3</span> + c√<span class="rad">6</span> + d, match the exact rational values of a, b, c, and d.`,
+                speechStem: "Workout Item 7. Given that square root of 2 plus square root of 3, divided by 4 plus square root of 3, equals a root 2 plus b root 3 plus c root 6 plus d, match the exact rational values of a, b, c, and d.",
+                options: {
+                    A: `a = <span class="frac"><span>4</span><span>13</span></span>, b = <span class="frac"><span>4</span><span>13</span></span>, c = −<span class="frac"><span>1</span><span>13</span></span>, d = −<span class="frac"><span>3</span><span>13</span></span>`,
+                    B: `a = <span class="frac"><span>4</span><span>13</span></span>, b = −<span class="frac"><span>4</span><span>13</span></span>, c = <span class="frac"><span>1</span><span>13</span></span>, d = <span class="frac"><span>3</span><span>13</span></span>`,
+                    C: `a = <span class="frac"><span>4</span><span>19</span></span>, b = <span class="frac"><span>4</span><span>19</span></span>, c = −<span class="frac"><span>1</span><span>19</span></span>, d = −<span class="frac"><span>3</span><span>19</span></span>`,
+                    D: `a = −<span class="frac"><span>4</span><span>13</span></span>, b = <span class="frac"><span>4</span><span>13</span></span>, c = −<span class="frac"><span>1</span><span>13</span></span>, d = <span class="frac"><span>3</span><span>13</span></span>`
+                },
+                correct: "A",
+                explanationEn: "Multiply numerator and denominator by (4 − √3): [(√2 + √3)(4 − √3)] / (16 − 3) = (4√2 − √6 + 4√3 − 3) / 13 = (4/13)√2 + (4/13)√3 − (1/13)√6 − 3/13. Matching coefficients yields a = 4/13, b = 4/13, c = −1/13, and d = −3/13.",
+                explanationAm: "ላይ እና ታች በ (4 − √3) ስናባዛ (4√2 − √6 + 4√3 − 3) / 13 ይሆናል። ስለዚህ a = 4/13፣ b = 4/13፣ c = −1/13 እና d = −3/13 ናቸው።"
+            },
+            {
+                id: 38,
+                part: 2,
+                workoutNum: 8,
+                type: "Workout Matching",
+                stem: "<strong>Workout 8:</strong> A school football field has length 102.6 m and width 49.5 m, both measured correct to 1 decimal place. Match the lower and upper bounds of its area.",
+                speechStem: "Workout Item 8. A school football field has length 102.6 meters and width 49.5 meters, both measured correct to 1 decimal place. Match the lower and upper bounds of its area.",
+                options: {
+                    A: "Lower = 5,078.70 m<sup>2</sup> ; Upper = 5,086.31 m<sup>2</sup>",
+                    B: "Lower = 5,071.0975 m<sup>2</sup> ; Upper = 5,086.3075 m<sup>2</sup>",
+                    C: "Lower = 5,021.10 m<sup>2</sup> ; Upper = 5,136.35 m<sup>2</sup>",
+                    D: "Lower = 5,071.50 m<sup>2</sup> ; Upper = 5,086.50 m<sup>2</sup>"
+                },
+                correct: "B",
+                explanationEn: "To 1 d.p. (0.1 m), half-unit error is 0.05 m: 102.55 ≤ l < 102.65 and 49.45 ≤ w < 49.55. Lower bound of area = 102.55 × 49.45 = 5,071.0975 m²; Upper bound of area = 102.65 × 49.55 = 5,086.3075 m².",
+                explanationAm: "ወደ 1 አስርዮሽ ቦታ ስለተጠጋጋ ስህተቱ ±0.05 ነው። ዝቅተኛው ስፋት 102.55 × 49.45 = 5,071.0975 m² ሲሆን ከፍተኛው ስፋት ደግሞ 102.65 × 49.55 = 5,086.3075 m² ነው።"
+            },
+            {
+                id: 39,
+                part: 2,
+                workoutNum: 9,
+                type: "Workout Matching",
+                stem: "<strong>Workout 9:</strong> Students A and B start running together around a circular track. Student A finishes one lap in 6 minutes and Student B in 14 minutes. After how many minutes will they meet again at the starting point for the <strong>second time</strong>?",
+                speechStem: "Workout Item 9. Students A and B start running together around a circular track. Student A finishes one lap in 6 minutes and Student B in 14 minutes. After how many minutes will they meet again at the starting point for the second time?",
+                options: {
+                    A: "28 minutes",
+                    B: "42 minutes",
+                    C: "84 minutes",
+                    D: "168 minutes"
+                },
+                correct: "C",
+                explanationEn: "They meet at the starting point at every common multiple of 6 and 14. LCM(6, 14) = 42 minutes is the time of their 1st meeting after starting. Therefore, they meet again at the starting point for the 2nd time after 2 × 42 = 84 minutes.",
+                explanationAm: "መነሻው ላይ ለመጀመሪያ ጊዜ የሚገናኙት በ LCM(6, 14) = 42 ደቂቃ ላይ ነው። ለሁለተኛ ጊዜ መነሻው ላይ የሚገናኙት ደግሞ ከ 2 × 42 = 84 ደቂቃ በኋላ ነው።"
+            },
+            {
+                id: 40,
+                part: 2,
+                workoutNum: 10,
+                type: "Workout Matching",
+                stem: "<strong>Workout 10:</strong> A school has 14 girls and 21 boys to be grouped into teams with an equal number of boys and an equal number of girls per team. Match the greatest number of teams and the composition of each team.",
+                speechStem: "Workout Item 10. A school has 14 girls and 21 boys to be grouped into teams with an equal number of boys and an equal number of girls per team. Match the greatest number of teams and the composition of each team.",
+                options: {
+                    A: "14 teams (1 girl and 2 boys each)",
+                    B: "5 teams (3 girls and 4 boys each)",
+                    C: "3 teams (4 girls and 7 boys each)",
+                    D: "7 teams (2 girls and 3 boys each)"
+                },
+                correct: "D",
+                explanationEn: "The greatest number of identical teams is GCF(14, 21). Since 14 = 2 × 7 and 21 = 3 × 7, GCF(14, 21) = 7 teams. Each team will have 14 ÷ 7 = 2 girls and 21 ÷ 7 = 3 boys.",
+                explanationAm: "ትልቁ የቡድኖች ብዛት GCF(14, 21) = 7 ቡድኖች ነው። በእያንዳንዱ ቡድን ውስጥ 14 ÷ 7 = 2 ሴቶች እና 21 ÷ 7 = 3 ወንዶች ይኖራሉ።"
+            }
+        ];
+
+        // =========================================================================
+        // APPLICATION STATE & STORAGE
+        // =========================================================================
+        let currentIndex = 0;
+        let userAnswers = new Array(quizData.length).fill(null); // stores 'A','B','C','D' or null
+        let studentProfile = { name: "", id: "", section: "" };
+        let autoNarrate = true;
+        let selectedUKVoice = null;
+        let teacherRecords = JSON.parse(localStorage.getItem('yt_math_g9_u2_results') || '[]');
+
+        // =========================================================================
+        // DEDICATED BRITISH FEMALE NARRATOR (WEB SPEECH API)
+        // =========================================================================
+        function loadBritishFemaleVoice() {
+            if (!('speechSynthesis' in window)) return;
+            const voices = window.speechSynthesis.getVoices();
+            if (!voices.length) return;
+
+            const preferredUKFemaleVoices = [
+                'Google UK English Female',
+                'Microsoft Libby Online (Natural) - English (United Kingdom)',
+                'Microsoft Sonia Online (Natural) - English (United Kingdom)',
+                'Microsoft Hazel - English (United Kingdom)',
+                'Microsoft Susan - English (United Kingdom)',
+                'Serena',
+                'Kate',
+                'Stephanie'
+            ];
+
+            for (const name of preferredUKFemaleVoices) {
+                const found = voices.find(v => v.name.includes(name));
+                if (found) {
+                    selectedUKVoice = found;
+                    return;
+                }
+            }
+
+            selectedUKVoice =
+                voices.find(v => (v.lang === 'en-GB' || v.lang === 'en_GB') && /female|woman|libby|sonia|hazel|susan|kate|serena/i.test(v.name)) ||
+                voices.find(v => v.lang === 'en-GB' || v.lang === 'en_GB') ||
+                voices.find(v => v.lang.startsWith('en'));
+        }
+
+        if ('speechSynthesis' in window) {
+            loadBritishFemaleVoice();
+            window.speechSynthesis.onvoiceschanged = loadBritishFemaleVoice;
+        }
+
+        function speakText(text) {
+            if (!('speechSynthesis' in window)) return;
+            window.speechSynthesis.cancel();
+            if (!selectedUKVoice) loadBritishFemaleVoice();
+
+            const cleanText = text.replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
+            const utterance = new SpeechSynthesisUtterance(cleanText);
+            if (selectedUKVoice) {
+                utterance.voice = selectedUKVoice;
+            }
+            utterance.lang = 'en-GB';
+            utterance.rate = 0.96;
+            utterance.pitch = 1.08;
+
+            const btn = document.getElementById('narrateQuestionBtn');
+            if (btn) btn.classList.add('narrator-active');
+            utterance.onend = () => {
+                if (btn) btn.classList.remove('narrator-active');
+            };
+            utterance.onerror = () => {
+                if (btn) btn.classList.remove('narrator-active');
+            };
+
+            window.speechSynthesis.speak(utterance);
+        }
+
+        function stopNarration() {
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.cancel();
+            }
+            const btn = document.getElementById('narrateQuestionBtn');
+            if (btn) btn.classList.remove('narrator-active');
+        }
+
+        function toggleVoiceAuto() {
+            autoNarrate = !autoNarrate;
+            const icon = document.getElementById('voiceIcon');
+            const label = document.getElementById('voiceStatusText');
+            if (autoNarrate) {
+                icon.className = 'fa-solid fa-volume-high';
+                label.textContent = 'UK Narrator: ON';
+                showToast('British female voice narrator enabled.', 'info');
+            } else {
+                stopNarration();
+                icon.className = 'fa-solid fa-volume-xmark';
+                label.textContent = 'UK Narrator: OFF';
+                showToast('Voice narrator muted.', 'info');
+            }
+        }
+
+        function narrateCurrentQuestion() {
+            const q = quizData[currentIndex];
+            speakText(q.speechStem);
+        }
+
+        function narrateCurrentExplanation() {
+            const q = quizData[currentIndex];
+            const isCorrect = userAnswers[currentIndex] === q.correct;
+            const prefix = isCorrect
+                ? `Well done! Option ${q.correct} is correct. `
+                : `Not quite. The correct answer is Option ${q.correct}. `;
+            speakText(prefix + q.explanationEn);
+        }
+
+        function narrateFinalResult() {
+            const { totalScore, percentage } = calculateScores();
+            speakText(`Assessment complete for ${studentProfile.name}. You scored ${totalScore} out of 40, which is ${percentage} percent. You may now send your score report to your teacher.`);
+        }
+
+        // =========================================================================
+        // TOAST MESSAGE HELPER (NO alert() OR confirm())
+        // =========================================================================
+        let toastTimer = null;
+        function showToast(msg, type = 'info') {
+            const box = document.getElementById('toastBox');
+            const msgEl = document.getElementById('toastMessage');
+            const iconEl = document.getElementById('toastIcon');
+            msgEl.textContent = msg;
+            if (type === 'error') {
+                iconEl.className = 'fa-solid fa-circle-exclamation text-rose-400 mt-0.5';
+            } else if (type === 'success') {
+                iconEl.className = 'fa-solid fa-circle-check text-emerald-400 mt-0.5';
+            } else {
+                iconEl.className = 'fa-solid fa-circle-info text-brand-400 mt-0.5';
+            }
+            box.classList.remove('hidden');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => box.classList.add('hidden'), 4500);
+        }
+
+        function hideToast() {
+            document.getElementById('toastBox').classList.add('hidden');
+        }
+
+        // =========================================================================
+        // START QUIZ & IDENTIFICATION VALIDATION
+        // =========================================================================
+        function startQuiz() {
+            const nameVal = document.getElementById('studentNameInput').value.trim();
+            const idVal = document.getElementById('studentIdInput').value.trim();
+            const secVal = document.getElementById('studentSectionInput').value.trim() || 'Grade 9';
+
+            if (!nameVal || !idVal) {
+                showToast('Please enter both your Full Name and Student ID Number before starting.', 'error');
+                return;
+            }
+
+            studentProfile = { name: nameVal, id: idVal, section: secVal };
+            document.getElementById('displayStudentName').textContent = nameVal;
+            document.getElementById('displayStudentId').textContent = idVal;
+
+            document.getElementById('startScreen').classList.add('hidden');
+            document.getElementById('quizScreen').classList.remove('hidden');
+
+            buildPalettes();
+            renderQuestion(0);
+
+            if (autoNarrate) {
+                speakText(`Welcome ${nameVal}. Let us begin the Grade 9 Mathematics Unit 2 Assessment on The Number System. ` + quizData[0].speechStem);
+            }
+        }
+
+        // =========================================================================
+        // RENDER QUESTION, OPTIONS, & IRREVERSIBLE INSTANT FEEDBACK
+        // =========================================================================
+        function renderQuestion(index) {
+            currentIndex = index;
+            const q = quizData[index];
+            const chosen = userAnswers[index];
+
+            // Update Badges & Progress
+            const partBadge = document.getElementById('partBadge');
+            if (q.part === 1) {
+                partBadge.textContent = 'Part I: Multiple Choice (1–30)';
+                partBadge.className = 'px-3 py-1 rounded-xl text-xs font-extrabold uppercase tracking-wider bg-brand-100 text-brand-800';
+                document.getElementById('questionTypeHint').textContent = 'Select one correct option below (Irreversible)';
+            } else {
+                partBadge.textContent = 'Part II: Workout Matching (31–40)';
+                partBadge.className = 'px-3 py-1 rounded-xl text-xs font-extrabold uppercase tracking-wider bg-indigo-100 text-indigo-800';
+                document.getElementById('questionTypeHint').textContent = 'Work out the solution and click the matching button below (Irreversible)';
+            }
+
+            document.getElementById('questionCounterBadge').textContent = `Item ${index + 1} of ${quizData.length}`;
+            document.getElementById('questionStem').innerHTML = q.part === 1
+                ? `<span class="text-brand-700 mr-1">${q.id}.</span> ${q.stem}`
+                : q.stem;
+
+            // Update Progress Bar & Score Counters
+            const answeredCount = userAnswers.filter(a => a !== null).length;
+            const { totalScore } = calculateScores();
+            document.getElementById('liveScoreDisplay').textContent = totalScore;
+            document.getElementById('answeredCountDisplay').textContent = answeredCount;
+            document.getElementById('progressBarFill').style.width = `${((index + 1) / quizData.length) * 100}%`;
+
+            // Render Options / Matching Buttons
+            const container = document.getElementById('optionsContainer');
+            container.innerHTML = '';
+
+            container.className = q.part === 2
+                ? 'grid grid-cols-1 sm:grid-cols-2 gap-3'
+                : 'grid grid-cols-1 gap-3';
+
+            ['A', 'B', 'C', 'D'].forEach(letter => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.disabled = chosen !== null; // IRREVERSIBLE ONCE ANSWERED
+
+                let baseClasses = 'w-full text-left p-4 rounded-2xl border-2 transition flex items-center justify-between gap-3 ';
+                let badgeClasses = 'w-8 h-8 rounded-xl flex items-center justify-center font-extrabold text-sm shrink-0 ';
+                let statusIcon = '';
+
+                if (chosen === null) {
+                    baseClasses += q.part === 2
+                        ? 'bg-indigo-50/40 border-indigo-200 hover:border-indigo-500 hover:bg-indigo-50 cursor-pointer shadow-xs'
+                        : 'bg-white border-slate-200 hover:border-brand-500 hover:bg-brand-50/40 cursor-pointer shadow-xs';
+                    badgeClasses += q.part === 2
+                        ? 'bg-indigo-100 text-indigo-800'
+                        : 'bg-slate-100 text-slate-700';
+                } else {
+                    btn.classList.add('cursor-not-allowed');
+                    if (letter === q.correct) {
+                        baseClasses += 'bg-emerald-50 border-emerald-500 text-emerald-950 font-semibold shadow-sm';
+                        badgeClasses += 'bg-emerald-600 text-white';
+                        statusIcon = '<span class="text-xs font-extrabold uppercase px-2.5 py-1 rounded-lg bg-emerald-600 text-white shrink-0 flex items-center gap-1"><i class="fa-solid fa-check"></i> Correct</span>';
+                    } else if (letter === chosen && chosen !== q.correct) {
+                        baseClasses += 'bg-rose-50 border-rose-500 text-rose-950 font-semibold';
+                        badgeClasses += 'bg-rose-600 text-white';
+                        statusIcon = '<span class="text-xs font-extrabold uppercase px-2.5 py-1 rounded-lg bg-rose-600 text-white shrink-0 flex items-center gap-1"><i class="fa-solid fa-xmark"></i> Your Choice</span>';
+                    } else {
+                        baseClasses += 'bg-slate-50 border-slate-200 text-slate-400 opacity-75';
+                        badgeClasses += 'bg-slate-200 text-slate-500';
+                    }
+                }
+
+                btn.className = baseClasses;
+                btn.innerHTML = `
+                    <div class="flex items-center gap-3">
+                        <span class="${badgeClasses}">${letter}</span>
+                        <span class="text-sm sm:text-base leading-snug">${q.options[letter]}</span>
+                    </div>
+                    ${statusIcon}
+                `;
+
+                if (chosen === null) {
+                    btn.onclick = () => selectAnswer(letter);
+                }
+                container.appendChild(btn);
+            });
+
+            // Show or hide Instant Feedback & Bilingual Explanation
+            const feedbackBox = document.getElementById('feedbackBox');
+            if (chosen !== null) {
+                const isCorrect = chosen === q.correct;
+                feedbackBox.classList.remove('hidden', 'bg-emerald-50/80', 'border-emerald-300', 'bg-rose-50/80', 'border-rose-300');
+                const banner = document.getElementById('feedbackBanner');
+
+                if (isCorrect) {
+                    feedbackBox.classList.add('bg-emerald-50/80', 'border-emerald-300');
+                    banner.className = 'flex items-center gap-2.5 font-extrabold text-base sm:text-lg text-emerald-800';
+                    banner.innerHTML = `<i class="fa-solid fa-circle-check text-emerald-600 text-xl"></i> <span>Excellent! Option ${q.correct} is correct. (Answer Locked)</span>`;
+                } else {
+                    feedbackBox.classList.add('bg-rose-50/80', 'border-rose-300');
+                    banner.className = 'flex items-center gap-2.5 font-extrabold text-base sm:text-lg text-rose-800';
+                    banner.innerHTML = `<i class="fa-solid fa-circle-xmark text-rose-600 text-xl"></i> <span>Incorrect (You chose ${chosen}). Correct Answer: Option ${q.correct}. (Answer Locked)</span>`;
+                }
+
+                document.getElementById('explanationEn').innerHTML = q.explanationEn;
+                document.getElementById('explanationAm').innerHTML = q.explanationAm;
+            } else {
+                feedbackBox.classList.add('hidden');
+            }
+
+            // Update Back & Jump Next / Skip buttons
+            document.getElementById('backBtn').disabled = index === 0;
+            const nextBtn = document.getElementById('nextSkipBtn');
+            const nextLabel = document.getElementById('nextSkipLabel');
+            if (index === quizData.length - 1) {
+                nextBtn.disabled = true;
+                nextBtn.classList.add('opacity-40', 'cursor-not-allowed');
+                nextLabel.textContent = 'End of Quiz';
+            } else {
+                nextBtn.disabled = false;
+                nextBtn.classList.remove('opacity-40', 'cursor-not-allowed');
+                nextLabel.textContent = chosen === null ? 'Skip Question' : 'Jump Next';
+            }
+
+            updatePaletteHighlights();
+        }
+
+        function selectAnswer(letter) {
+            if (userAnswers[currentIndex] !== null) return; // Irreversible lock
+
+            userAnswers[currentIndex] = letter;
+            renderQuestion(currentIndex);
+
+            if (autoNarrate) {
+                narrateCurrentExplanation();
+            }
+        }
+
+        function prevQuestion() {
+            if (currentIndex > 0) {
+                stopNarration();
+                renderQuestion(currentIndex - 1);
+                if (autoNarrate && userAnswers[currentIndex] === null) {
+                    narrateCurrentQuestion();
+                }
+            }
+        }
+
+        function nextQuestion() {
+            if (currentIndex < quizData.length - 1) {
+                stopNarration();
+                renderQuestion(currentIndex + 1);
+                if (autoNarrate && userAnswers[currentIndex] === null) {
+                    narrateCurrentQuestion();
+                }
+            }
+        }
+
+        function jumpToQuestion(idx) {
+            stopNarration();
+            renderQuestion(idx);
+            if (autoNarrate && userAnswers[idx] === null) {
+                narrateCurrentQuestion();
+            }
+        }
+
+        // =========================================================================
+        // QUESTION NAVIGATOR PALETTE
+        // =========================================================================
+        function buildPalettes() {
+            const mcqPal = document.getElementById('mcqPalette');
+            const workPal = document.getElementById('workoutPalette');
+            mcqPal.innerHTML = '';
+            workPal.innerHTML = '';
+
+            quizData.forEach((q, idx) => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.id = `pal-btn-${idx}`;
+                btn.textContent = q.part === 1 ? q.id : `W${q.workoutNum}`;
+                btn.onclick = () => jumpToQuestion(idx);
+                if (q.part === 1) {
+                    mcqPal.appendChild(btn);
+                } else {
+                    workPal.appendChild(btn);
+                }
+            });
+            updatePaletteHighlights();
+        }
+
+        function updatePaletteHighlights() {
+            quizData.forEach((q, idx) => {
+                const btn = document.getElementById(`pal-btn-${idx}`);
+                if (!btn) return;
+                const ans = userAnswers[idx];
+                let cls = 'h-8 rounded-lg text-xs font-bold transition flex items-center justify-center ';
+
+                if (idx === currentIndex) {
+                    cls += 'ring-2 ring-brand-600 ring-offset-1 ';
+                }
+
+                if (ans === null) {
+                    cls += idx === currentIndex
+                        ? 'bg-brand-600 text-white'
+                        : 'bg-slate-100 text-slate-700 hover:bg-slate-200';
+                } else if (ans === q.correct) {
+                    cls += 'bg-emerald-500 text-white';
+                } else {
+                    cls += 'bg-rose-500 text-white';
+                }
+                btn.className = cls;
+            });
+        }
+
+        // =========================================================================
+        // AUTO-GRADING, SUBMISSION, EMAIL & TEACHER DASHBOARD
+        // =========================================================================
+        function calculateScores() {
+            let mcqScore = 0;
+            let workoutScore = 0;
+
+            quizData.forEach((q, idx) => {
+                if (userAnswers[idx] === q.correct) {
+                    if (q.part === 1) mcqScore++;
+                    else workoutScore++;
+                }
+            });
+
+            const totalScore = mcqScore + workoutScore;
+            const percentage = Math.round((totalScore / quizData.length) * 100);
+            return { mcqScore, workoutScore, totalScore, percentage };
+        }
+
+        function confirmAndSubmitQuiz() {
+            const unanswered = userAnswers.filter(a => a === null).length;
+            if (unanswered > 0) {
+                const firstUnanswered = userAnswers.findIndex(a => a === null);
+                showToast(`You still have ${unanswered} unanswered item(s). Jumping to Item ${firstUnanswered + 1}—or click Submit again if you wish to finish now.`, 'error');
+                const submitBtn = document.getElementById('submitQuizBtn');
+                if (submitBtn.dataset.warned === 'true') {
+                    submitBtn.dataset.warned = 'false';
+                    finalizeSubmission();
+                } else {
+                    submitBtn.dataset.warned = 'true';
+                    jumpToQuestion(firstUnanswered);
+                    setTimeout(() => { submitBtn.dataset.warned = 'false'; }, 6000);
+                }
+                return;
+            }
+            finalizeSubmission();
+        }
+
+        function finalizeSubmission() {
+            stopNarration();
+            const { mcqScore, workoutScore, totalScore, percentage } = calculateScores();
+            const timestamp = new Date().toLocaleString();
+
+            const record = {
+                name: studentProfile.name,
+                id: studentProfile.id,
+                section: studentProfile.section,
+                mcqScore,
+                workoutScore,
+                totalScore,
+                percentage,
+                timestamp
+            };
+            teacherRecords.unshift(record);
+            localStorage.setItem('yt_math_g9_u2_results', JSON.stringify(teacherRecords));
+
+            document.getElementById('resStudentName').textContent = studentProfile.name;
+            document.getElementById('resStudentId').textContent = studentProfile.id;
+            document.getElementById('resStudentSection').textContent = studentProfile.section;
+
+            document.getElementById('resTotalScore').textContent = `${totalScore} / 40`;
+            document.getElementById('resPercentage').textContent = `${percentage}%`;
+            document.getElementById('resMcqScore').textContent = `${mcqScore} / 30`;
+            document.getElementById('resWorkoutScore').textContent = `${workoutScore} / 10`;
+
+            let remark = '';
+            if (percentage >= 90) remark = 'Outstanding Mastery! Exceptional command of Unit 2: The Number System.';
+            else if (percentage >= 75) remark = 'Very Good Work! Strong understanding of real numbers, radicals, and exponents.';
+            else if (percentage >= 50) remark = 'Satisfactory Pass. Review the bilingual explanations for missed items.';
+            else remark = 'Needs Additional Practice. Carefully study the elaborated step-by-step solutions below.';
+            document.getElementById('resGradeRemark').textContent = remark;
+
+            const reportText = generatePlainReportText(record);
+            const subject = encodeURIComponent(`Grade 9 Math Unit 2 Score - ${studentProfile.name} (ID: ${studentProfile.id}) - ${totalScore}/40 (${percentage}%)`);
+            const body = encodeURIComponent(reportText);
+            document.getElementById('mailtoTeacherBtn').href = `mailto:mesayferedegn2@gmail.com?subject=${subject}&body=${body}`;
+
+            renderFullReview();
+
+            document.getElementById('quizScreen').classList.add('hidden');
+            document.getElementById('resultScreen').classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+
+            if (autoNarrate) {
+                narrateFinalResult();
+            }
+        }
+
+        function generatePlainReportText(rec) {
+            let lines = [
+                "YT TUTORIAL CENTER FOR KIDS - OFFICIAL ASSESSMENT REPORT",
+                "Subject: Grade 9 Mathematics — Unit 2: The Number System",
+                "Contact: 0938017837",
+                "------------------------------------------------------------",
+                `Student Full Name : ${rec.name}`,
+                `Student ID Number : ${rec.id}`,
+                `Grade & Section   : ${rec.section}`,
+                `Submission Time   : ${rec.timestamp}`,
+                "------------------------------------------------------------",
+                `Part I (Multiple-Choice) : ${rec.mcqScore} / 30`,
+                `Part II (Workout Items)  : ${rec.workoutScore} / 10`,
+                `TOTAL SCORE              : ${rec.totalScore} / 40 (${rec.percentage}%)`,
+                "------------------------------------------------------------",
+                "Item-by-Item Response Summary:"
+            ];
+
+            quizData.forEach((q, idx) => {
+                const ans = userAnswers[idx] || "Skipped";
+                const status = ans === q.correct ? "CORRECT" : `WRONG (Correct: ${q.correct})`;
+                const label = q.part === 1 ? `Q${q.id}` : `Workout ${q.workoutNum}`;
+                lines.push(`${label}: Selected [${ans}] -> ${status}`);
+            });
+
+            return lines.join("\n");
+        }
+
+        function copyScoreReport() {
+            const { mcqScore, workoutScore, totalScore, percentage } = calculateScores();
+            const text = generatePlainReportText({
+                name: studentProfile.name,
+                id: studentProfile.id,
+                section: studentProfile.section,
+                mcqScore,
+                workoutScore,
+                totalScore,
+                percentage,
+                timestamp: new Date().toLocaleString()
+            });
+
+            const helper = document.getElementById('clipboardHelper');
+            helper.value = text;
+            helper.select();
+            try {
+                document.execCommand('copy');
+                showToast('Score report copied to clipboard! Ready to paste into email.', 'success');
+            } catch (e) {
+                showToast('Unable to auto-copy. Please use the Send Score via Email button.', 'error');
+            }
+        }
+
+        function renderFullReview() {
+            const list = document.getElementById('fullReviewList');
+            list.innerHTML = '';
+
+            quizData.forEach((q, idx) => {
+                const chosen = userAnswers[idx];
+                const isCorrect = chosen === q.correct;
+                const badge = isCorrect
+                    ? `<span class="px-2.5 py-0.5 rounded-lg text-xs font-extrabold bg-emerald-100 text-emerald-800">Correct (${chosen})</span>`
+                    : `<span class="px-2.5 py-0.5 rounded-lg text-xs font-extrabold bg-rose-100 text-rose-800">${chosen ? 'Selected: ' + chosen : 'Skipped'} | Correct: ${q.correct}</span>`;
+
+                const card = document.createElement('div');
+                card.className = `p-4 rounded-2xl border ${isCorrect ? 'border-emerald-200 bg-emerald-50/30' : 'border-rose-200 bg-rose-50/30'} space-y-2`;
+                card.innerHTML = `
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <span class="text-xs font-extrabold uppercase text-slate-500">${q.part === 1 ? 'Part I • Item ' + q.id : 'Part II • Workout ' + q.workoutNum}</span>
+                        ${badge}
+                    </div>
+                    <p class="font-bold text-sm sm:text-base text-slate-900">${q.stem}</p>
+                    <p class="text-xs sm:text-sm text-brand-900 bg-white p-2.5 rounded-xl border border-slate-200"><strong>Correct Option (${q.correct}):</strong> ${q.options[q.correct]}</p>
+                    <div class="text-xs sm:text-sm text-slate-700 space-y-1.5 pt-1">
+                        <p><strong class="text-brand-800">EN:</strong> ${q.explanationEn}</p>
+                        <p><strong class="text-emerald-800">አማርኛ:</strong> ${q.explanationAm}</p>
+                    </div>
+                `;
+                list.appendChild(card);
+            });
+        }
+
+        function resetForNewStudent() {
+            stopNarration();
+            userAnswers = new Array(quizData.length).fill(null);
+            currentIndex = 0;
+            document.getElementById('studentNameInput').value = '';
+            document.getElementById('studentIdInput').value = '';
+            document.getElementById('resultScreen').classList.add('hidden');
+            document.getElementById('startScreen').classList.remove('hidden');
+        }
+
+        // =========================================================================
+        // TEACHER DASHBOARD MODAL
+        // =========================================================================
+        function openTeacherModal() {
+            renderTeacherDashboard();
+            document.getElementById('teacherModal').classList.remove('hidden');
+        }
+
+        function closeTeacherModal() {
+            document.getElementById('teacherModal').classList.add('hidden');
+        }
+
+        function renderTeacherDashboard() {
+            const tbody = document.getElementById('teacherTableBody');
+            tbody.innerHTML = '';
+
+            document.getElementById('dashTotalStudents').textContent = teacherRecords.length;
+
+            if (teacherRecords.length === 0) {
+                document.getElementById('dashAvgScore').textContent = '0%';
+                document.getElementById('dashHighScore').textContent = '0 / 40';
+                tbody.innerHTML = `<tr><td colspan="8" class="py-6 px-4 text-center text-slate-500">No student submissions recorded in this browser yet. Complete an assessment to view results here.</td></tr>`;
+                return;
+            }
+
+            const avg = Math.round(teacherRecords.reduce((acc, r) => acc + r.percentage, 0) / teacherRecords.length);
+            const high = Math.max(...teacherRecords.map(r => r.totalScore));
+            document.getElementById('dashAvgScore').textContent = `${avg}%`;
+            document.getElementById('dashHighScore').textContent = `${high} / 40`;
+
+            teacherRecords.forEach(r => {
+                const tr = document.createElement('tr');
+                tr.className = 'hover:bg-slate-50';
+                tr.innerHTML = `
+                    <td class="py-3 px-4 font-bold text-slate-900">${r.name}</td>
+                    <td class="py-3 px-4 font-medium text-slate-700">${r.id}</td>
+                    <td class="py-3 px-4 text-slate-600">${r.section}</td>
+                    <td class="py-3 px-4 font-semibold">${r.mcqScore} / 30</td>
+                    <td class="py-3 px-4 font-semibold">${r.workoutScore} / 10</td>
+                    <td class="py-3 px-4 font-extrabold text-brand-700">${r.totalScore} / 40</td>
+                    <td class="py-3 px-4 font-bold ${r.percentage >= 50 ? 'text-emerald-700' : 'text-rose-700'}">${r.percentage}%</td>
+                    <td class="py-3 px-4 text-xs text-slate-500">${r.timestamp}</td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        function exportAllResultsCSV() {
+            if (!teacherRecords.length) {
+                showToast('No results available to export yet.', 'error');
+                return;
+            }
+            const headers = ['Full Name', 'Student ID', 'Section', 'Part I (30)', 'Part II (10)', 'Total (40)', 'Percentage', 'Timestamp'];
+            const rows = teacherRecords.map(r => [
+                `"${r.name.replace(/"/g, '""')}"`,
+                `"${r.id.replace(/"/g, '""')}"`,
+                `"${r.section.replace(/"/g, '""')}"`,
+                r.mcqScore,
+                r.workoutScore,
+                r.totalScore,
+                `${r.percentage}%`,
+                `"${r.timestamp}"`
+            ].join(','));
+
+            const csvContent = 'data:text/csv;charset=utf-8,' + [headers.join(','), ...rows].join('\n');
+            const encodedUri = encodeURI(csvContent);
+            const link = document.createElement('a');
+            link.setAttribute('href', encodedUri);
+            link.setAttribute('download', 'Grade_9_Math_Unit_2_Teacher_Results.csv');
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            showToast('CSV score sheet downloaded.', 'success');
+        }
+    </script>
+</body>
+</html>
